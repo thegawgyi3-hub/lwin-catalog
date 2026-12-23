@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lwin Mobile - ရရှိနိုင်သော ပစ္စည်းများ</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #f4f6f9; color: #111827; padding-bottom: 76px; }
+    header { background: #0f172a; color: #fff; padding: 16px; position: sticky; top: 0; z-index: 10; }
+    header h1 { margin: 0; font-size: 20px; }
+    header p { margin: 4px 0 0; font-size: 13px; color: #cbd5e1; }
+    .controls { padding: 12px; display: flex; gap: 8px; flex-wrap: wrap; background: #fff; border-bottom: 1px solid #e5e7eb; }
+    .controls input, .controls select { padding: 10px 12px; font-size: 15px; border: 1px solid #cbd5e1; border-radius: 8px; flex: 1; min-width: 150px; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 12px; }
+    .card { background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #e5e7eb; display: flex; flex-direction: column; }
+    .card img { width: 100%; height: 140px; object-fit: cover; background: #e2e8f0; }
+    .card-body { padding: 10px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .cat { font-size: 11px; color: #2563eb; font-weight: 700; }
+    .name { font-size: 15px; font-weight: 700; line-height: 1.35; }
+    .price { font-size: 16px; font-weight: 800; color: #0f766e; }
+    .stock { font-size: 12px; font-weight: 600; }
+    .stock.ok { color: #15803d; }
+    .stock.out { color: #b91c1c; }
+    .btn { margin-top: auto; padding: 9px; border: 0; border-radius: 8px; background: #0f172a; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .btn:disabled { background: #94a3b8; cursor: not-allowed; }
+    .inquiry-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #0f766e; color: #fff; padding: 12px 16px; display: none; justify-content: space-between; align-items: center; gap: 10px; z-index: 20; }
+    .inquiry-bar button { background: #fff; color: #0f766e; border: 0; padding: 9px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header id="shopHeader">
+    <h1>LWIN MOBILE</h1>
+    <p>နေပြည်တော် လယ်ဝေးမြို့နယ် သဲကောကြီး · ဖုန်း 09-958400148</p>
+  </header>
+
+  <div class="controls">
+    <input id="searchInput" type="search" placeholder="ပစ္စည်းအမည် ရှာရန်..." />
+    <select id="catSelect">
+      <option value="">အမျိုးအစားအားလုံး</option>
+    </select>
+  </div>
+
+  <main id="grid" class="grid"></main>
+
+  <div id="inquiryBar" class="inquiry-bar">
+    <span id="pickedText">ရွေးထားသော ပစ္စည်း 0 ခု</span>
+    <button id="copyBtn" type="button">မှာယူရန် စာသားကူးမည်</button>
+  </div>
+
+  <script>
+    // ဒီနေရာမှာ ကိုကို့ Apps Script Web App URL + ?api=catalog ထည့်ပါ
+    const CATALOG_API_URL = "https://script.google.com/macros/s/AKfycbyF2pliQWd8_hpCjQD-98j6Zewe7eiatibrSFrLvLm3n8Y1Bzeod05AqsGGJ9AQWFBC/exec?api=catalog";
+    let products = [];
+    const picked = new Map();
+
+    function toDirectDriveImage(url) {
+      const s = String(url || "").trim();
+      if (!s) return "";
+      const m1 = s.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      if (m1 && m1[1]) return `https://lh3.googleusercontent.com/d/${m1[1]}`;
+      const m2 = s.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (m2 && m2[1]) return `https://lh3.googleusercontent.com/d/${m2[1]}`;
+      return s;
+    }
+
+    function formatMMK(n) {
+      return Number(n || 0).toLocaleString("en-US") + " ကျပ်";
+    }
+
+    function renderShopHeader(shop) {
+      if (!shop) return;
+      document.title = `${shop.shopName || "Lwin Mobile"} - ရရှိနိုင်သော ပစ္စည်းများ`;
+      document.getElementById("shopHeader").innerHTML = `
+        <h1>${shop.shopName || "LWIN MOBILE"}</h1>
+        <p>${shop.address || ""} · ဖုန်း ${shop.phone || ""}</p>
+      `;
+    }
+
+    function render() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const cat = document.getElementById("catSelect").value;
+      const grid = document.getElementById("grid");
+
+      const filtered = products.filter(p => {
+        const matchQ = !q || String(p.name || "").toLowerCase().includes(q);
+        const matchC = !cat || p.category === cat;
+        return matchQ && matchC;
+      });
+
+      grid.innerHTML = filtered.map(p => {
+        const isPicked = picked.has(p.id);
+        const imgSrc = toDirectDriveImage(p.imageUrl);
+        return `
+          <article class="card">
+            ${imgSrc
+              ? `<img src="${imgSrc}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'" />`
+              : `<div style="height:140px;background:#e2e8f0;display:flex;align-items:center;justify-content:center;color:#64748b;">ပုံမရှိပါ</div>`}
+            <div class="card-body">
+              <div class="cat">${p.category || "General"}</div>
+              <div class="name">${p.name}</div>
+              <div class="price">${formatMMK(p.price)}</div>
+              <div class="stock ${p.inStock ? "ok" : "out"}">${p.stockLabel || (p.inStock ? "လက်ကျန်ရှိ" : "ကုန်ပြီ")}</div>
+              <button class="btn" ${!p.inStock ? "disabled" : ""} onclick="togglePick('${p.id}')">
+                ${isPicked ? "ရွေးပြီးသား ✓" : "စုံစမ်းရန် ထည့်မည်"}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      const bar = document.getElementById("inquiryBar");
+      if (picked.size > 0) {
+        bar.style.display = "flex";
+        document.getElementById("pickedText").textContent = `ရွေးထားသော ပစ္စည်း ${picked.size} ခု`;
+      } else {
+        bar.style.display = "none";
+      }
+    }
+
+    function togglePick(id) {
+      const item = products.find(p => p.id === id);
+      if (!item) return;
+      if (picked.has(id)) picked.delete(id);
+      else picked.set(id, item);
+      render();
+    }
+
+    function populateCategories() {
+      const sel = document.getElementById("catSelect");
+      const cats = [...new Set(products.map(p => p.category).filter(Boolean))];
+      sel.innerHTML = '<option value="">အမျိုးအစားအားလုံး</option>' +
+        cats.map(c => `<option value="${c}">${c}</option>`).join("");
+    }
+
+    document.getElementById("searchInput").addEventListener("input", render);
+    document.getElementById("catSelect").addEventListener("change", render);
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      const lines = [...picked.values()].map(p => `- ${p.name} (${formatMMK(p.price)})`);
+      const msg = `Lwin Mobile မှ ပစ္စည်းစုံစမ်းလိုပါသည်:\n${lines.join("\n")}`;
+      try {
+        await navigator.clipboard.writeText(msg);
+        alert("စာသားကူးပြီးပါပြီ။ Messenger / Telegram / Viber မှာ Paste လုပ်ပြီး ပို့နိုင်ပါတယ်။");
+      } catch (_) {
+        prompt("ဒီစာသားကို ကူးပို့ပါ:", msg);
+      }
+    });
+
+    async function init() {
+      const res = await fetch(CATALOG_API_URL);
+      const data = await res.json();
+      renderShopHeader(data.shop);
+      products = data.products || [];
+      populateCategories();
+      render();
+    }
+    init();
+  </script>
+</body>
+</html>
