@@ -116,6 +116,7 @@
       border: 1px solid rgba(255, 255, 255, 0.16);
       background: rgba(15, 23, 42, 0.42);
       transition: transform 0.15s ease, opacity 0.15s ease;
+      white-space: nowrap;
     }
     .social-btn:active { transform: scale(0.95); }
     .social-btn.viber { background: rgba(115, 96, 242, 0.88); }
@@ -138,13 +139,15 @@
     @keyframes pricePulse {
       0%, 100% {
         color: #0f766e;
-        opacity: 0.62;
+        opacity: 0.32;
+        transform: scale(0.985);
         text-shadow: 0 0 0 rgba(13, 148, 136, 0);
       }
       50% {
         color: #0d9488;
         opacity: 1;
-        text-shadow: 0 0 10px rgba(45, 212, 191, 0.45);
+        transform: scale(1.02);
+        text-shadow: 0 0 14px rgba(20, 184, 166, 0.65);
       }
     }
 
@@ -261,7 +264,9 @@
       margin-top: 2px;
       font-size: 15.5px;
       font-weight: 800;
-      animation: pricePulse 2.4s ease-in-out infinite;
+      display: inline-block;
+      transform-origin: left center;
+      animation: pricePulse 2s ease-in-out infinite;
     }
     .price span { font-size: 11.5px; font-weight: 600; color: var(--muted); }
     .action { margin-top: auto; padding-top: 6px; }
@@ -331,7 +336,7 @@
     </div>
     <div class="floating-actions">
       <button class="pill-btn pill-copy" id="copyBtn" type="button">ကူးမည်</button>
-      <a class="pill-btn pill-viber" id="viberBtn" href="#">Viber</a>
+      <a class="pill-btn pill-viber" id="viberBtn" href="#">Viber မှ ဆက်သွယ်ရန်</a>
       <a class="pill-btn pill-tg" id="tgBtn" href="#">Telegram မှ ဆက်သွယ်ရန်</a>
       <a class="pill-btn pill-call" id="callBottom" href="tel:09958400148">ဖုန်း</a>
     </div>
@@ -355,8 +360,8 @@
     function renderSocial() {
       const row = document.getElementById("socialRow");
       const items = [
-        SOCIAL_LINKS.viber ? `<a class="social-btn viber" href="${SOCIAL_LINKS.viber}" target="_blank" rel="noopener">Viber</a>` : "",
-        SOCIAL_LINKS.tiktok ? `<a class="social-btn tiktok" href="${SOCIAL_LINKS.tiktok}" target="_blank" rel="noopener">TikTok</a>` : "",
+        SOCIAL_LINKS.viber ? `<a class="social-btn viber" href="${SOCIAL_LINKS.viber}" target="_blank" rel="noopener">Viber မှ ဆက်သွယ်ရန်</a>` : "",
+        SOCIAL_LINKS.tiktok ? `<a class="social-btn tiktok" href="${SOCIAL_LINKS.tiktok}" target="_blank" rel="noopener">TikTok မှ ဆက်သွယ်ရန်</a>` : "",
         SOCIAL_LINKS.telegram ? `<a class="social-btn telegram" href="${SOCIAL_LINKS.telegram}" target="_blank" rel="noopener">Telegram မှ ဆက်သွယ်ရန်</a>` : ""
       ].filter(Boolean).join("");
       row.innerHTML = items;
