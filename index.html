@@ -19,281 +19,48 @@
       --out-bg: #fee2e2;
       --out-fg: #991b1b;
     }
-
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      padding-bottom: 92px;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .topbar {
-      background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
-      color: #fff;
-      padding: 18px 16px 22px;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16);
-    }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); padding-bottom: 92px; }
+    .topbar { background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%); color: #fff; padding: 18px 16px 22px; position: sticky; top: 0; z-index: 20; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16); }
     .topbar-inner { max-width: 960px; margin: 0 auto; }
-    .brand-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-    }
-    .brand-title { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: 0.3px; }
-    .brand-sub { margin: 5px 0 0; font-size: 12.5px; color: rgba(255, 255, 255, 0.82); line-height: 1.45; }
-    .call-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-      text-decoration: none;
-      padding: 8px 12px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 700;
-      white-space: nowrap;
-      backdrop-filter: blur(6px);
-    }
-
-    .search-wrap {
-      max-width: 960px;
-      margin: -14px auto 0;
-      padding: 0 14px;
-      position: relative;
-      z-index: 25;
-    }
-    .search-box {
-      background: var(--surface);
-      border-radius: 16px;
-      padding: 6px 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
-      border: 1px solid var(--line);
-    }
-    .search-box input {
-      width: 100%;
-      border: 0;
-      outline: 0;
-      font-size: 15px;
-      padding: 8px 4px;
-      background: transparent;
-      color: var(--ink);
-    }
-    .count-tag {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--brand-dark);
-      background: #f0fdfa;
-      padding: 5px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .chips {
-      max-width: 960px;
-      margin: 12px auto 0;
-      padding: 0 14px;
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
+    .brand-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .brand-title { margin: 0; font-size: 21px; font-weight: 800; }
+    .brand-sub { margin: 5px 0 0; font-size: 12.5px; color: rgba(255,255,255,0.82); }
+    .call-pill { background: rgba(255,255,255,0.14); color: #fff; text-decoration: none; padding: 8px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+    .search-wrap { max-width: 960px; margin: -14px auto 0; padding: 0 14px; position: relative; z-index: 25; }
+    .search-box { background: var(--surface); border-radius: 16px; padding: 6px 12px; display: flex; align-items: center; gap: 8px; box-shadow: 0 10px 25px rgba(15,23,42,0.08); border: 1px solid var(--line); }
+    .search-box input { width: 100%; border: 0; outline: 0; font-size: 15px; padding: 8px 4px; background: transparent; color: var(--ink); }
+    .count-tag { font-size: 12px; font-weight: 700; color: var(--brand-dark); background: #f0fdfa; padding: 5px 10px; border-radius: 999px; white-space: nowrap; }
+    .chips { max-width: 960px; margin: 12px auto 0; padding: 0 14px; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
     .chips::-webkit-scrollbar { display: none; }
-    .chip {
-      border: 0;
-      background: var(--surface);
-      color: var(--muted);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      white-space: nowrap;
-      cursor: pointer;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
-      transition: all 0.18s ease;
-    }
-    .chip.active {
-      background: var(--ink);
-      color: #fff;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
-    }
-
-    .grid {
-      max-width: 960px;
-      margin: 14px auto 0;
-      padding: 0 14px;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-    @media (min-width: 720px) {
-      .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-    }
-
-    .card {
-      background: var(--surface);
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
-    }
-    .card:active { transform: scale(0.985); }
-
-    .media {
-      position: relative;
-      aspect-ratio: 1 / 1;
-      background: #f8fafc;
-      overflow: hidden;
-    }
-    .media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .media .placeholder {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted);
-      font-size: 12.5px;
-      font-weight: 600;
-    }
-    .stock-badge {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 9px;
-      border-radius: 999px;
-      backdrop-filter: blur(6px);
-    }
-    .stock-badge.ok { background: rgba(220, 252, 231, 0.94); color: var(--ok-fg); }
-    .stock-badge.out { background: rgba(254, 226, 226, 0.94); color: var(--out-fg); }
-
-    .body {
-      padding: 11px 12px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      flex: 1;
-    }
-    .cat {
-      font-size: 10.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      color: var(--brand-dark);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .name {
-      font-size: 13.5px;
-      font-weight: 700;
-      line-height: 1.35;
-      color: var(--ink);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      min-height: 36px;
-    }
-    .price {
-      margin-top: 2px;
-      font-size: 15.5px;
-      font-weight: 800;
-      color: #0f172a;
-    }
-    .price span {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--muted);
-    }
-    .action {
-      margin-top: auto;
-      padding-top: 6px;
-    }
-    .btn {
-      width: 100%;
-      border: 0;
-      border-radius: 12px;
-      padding: 9px 10px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      background: #0f172a;
-      color: #fff;
-      transition: background 0.15s ease;
-    }
-    .btn.picked {
-      background: var(--brand);
-      color: #fff;
-    }
-    .btn:disabled {
-      background: #e2e8f0;
-      color: #94a3b8;
-      cursor: not-allowed;
-    }
-
-    .floating-bar {
-      position: fixed;
-      left: 14px;
-      right: 14px;
-      bottom: 14px;
-      max-width: 932px;
-      margin: 0 auto;
-      background: rgba(15, 23, 42, 0.96);
-      color: #fff;
-      border-radius: 18px;
-      padding: 12px 14px;
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.32);
-      z-index: 30;
-    }
+    .chip { border: 0; background: var(--surface); color: var(--muted); padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; white-space: nowrap; cursor: pointer; box-shadow: 0 2px 8px rgba(15,23,42,0.05); }
+    .chip.active { background: var(--ink); color: #fff; }
+    .grid { max-width: 960px; margin: 14px auto 0; padding: 0 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (min-width: 720px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } }
+    .card { background: var(--surface); border-radius: 18px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 6px 18px rgba(15,23,42,0.05); display: flex; flex-direction: column; }
+    .media { position: relative; aspect-ratio: 1 / 1; background: #f8fafc; overflow: hidden; }
+    .media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .media .placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 12.5px; font-weight: 600; }
+    .stock-badge { position: absolute; top: 8px; left: 8px; font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 999px; }
+    .stock-badge.ok { background: rgba(220,252,231,0.94); color: var(--ok-fg); }
+    .stock-badge.out { background: rgba(254,226,226,0.94); color: var(--out-fg); }
+    .body { padding: 11px 12px 12px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+    .cat { font-size: 10.5px; font-weight: 700; color: var(--brand-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .name { font-size: 13.5px; font-weight: 700; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 36px; }
+    .price { margin-top: 2px; font-size: 15.5px; font-weight: 800; }
+    .price span { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+    .action { margin-top: auto; padding-top: 6px; }
+    .btn { width: 100%; border: 0; border-radius: 12px; padding: 9px 10px; font-size: 12.5px; font-weight: 700; cursor: pointer; background: #0f172a; color: #fff; }
+    .btn.picked { background: var(--brand); }
+    .btn:disabled { background: #e2e8f0; color: #94a3b8; cursor: not-allowed; }
+    .floating-bar { position: fixed; left: 14px; right: 14px; bottom: 14px; max-width: 932px; margin: 0 auto; background: rgba(15,23,42,0.96); color: #fff; border-radius: 18px; padding: 12px 14px; display: none; align-items: center; justify-content: space-between; gap: 10px; z-index: 30; }
     .floating-meta strong { display: block; font-size: 14px; }
     .floating-meta span { font-size: 12px; color: #99f6e4; }
     .floating-actions { display: flex; gap: 8px; }
-    .pill-btn {
-      border: 0;
-      border-radius: 11px;
-      padding: 9px 12px;
-      font-size: 12.5px;
-      font-weight: 800;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-    }
+    .pill-btn { border: 0; border-radius: 11px; padding: 9px 12px; font-size: 12.5px; font-weight: 800; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
     .pill-copy { background: var(--brand); color: #fff; }
     .pill-call { background: var(--accent); color: #0f172a; }
-
-    .empty {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 40px 16px;
-      color: var(--muted);
-      font-size: 14px;
-    }
+    .empty { grid-column: 1 / -1; text-align: center; padding: 40px 16px; color: var(--muted); font-size: 14px; }
   </style>
 </head>
 <body>
@@ -316,13 +83,8 @@
     </div>
   </div>
 
-  <nav class="chips" id="chipsBar" aria-label="Categories">
-    <button class="chip active" data-cat="">အားလုံး</button>
-  </nav>
-
-  <main class="grid" id="grid">
-    <div class="empty">ပစ္စည်းစာရင်း ဆွဲယူနေပါသည်...</div>
-  </main>
+  <nav class="chips" id="chipsBar"></nav>
+  <main class="grid" id="grid"><div class="empty">ပစ္စည်းစာရင်း ဆွဲယူနေပါသည်...</div></main>
 
   <div class="floating-bar" id="floatingBar">
     <div class="floating-meta">
@@ -336,166 +98,81 @@
   </div>
 
   <script>
-    const CATALOG_API_URL = "https://script.google.com/macros/s/AKfycbx-placeholder/exec?api=catalog";
-    let products = [];
-    let activeCategory = "";
-    let shopPhone = "09-958400148";
+    const API_URL = "https://script.google.com/macros/s/AKfycbyF2pliQWd8_hpCjQD-98j6Zewe7eiatibrSFrLvLm3n8Y1Bzeod05AqsGGJ9AQWFBC/exec?api=catalog";
+    let products = [], activeCategory = "", shopPhone = "09-958400148";
     const picked = new Map();
 
-    function toDirectDriveImage(url) {
+    const toDirectDriveImage = (url) => {
       const s = String(url || "").trim();
-      if (!s) return "";
-      const m1 = s.match(/\/d\/([a-zA-Z0-9_-]+)/);
-      if (m1 && m1[1]) return `https://lh3.googleusercontent.com/d/${m1[1]}`;
-      const m2 = s.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-      if (m2 && m2[1]) return `https://lh3.googleusercontent.com/d/${m2[1]}`;
-      return s;
-    }
-
-    function formatNum(n) {
-      return Number(n || 0).toLocaleString("en-US");
-    }
+      const m = s.match(/\/d\/([a-zA-Z0-9_-]+)/) || s.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      return m && m[1] ? `https://lh3.googleusercontent.com/d/${m[1]}` : s;
+    };
+    const fmt = (n) => Number(n || 0).toLocaleString("en-US");
 
     function renderShop(shop) {
       if (!shop) return;
-      const name = shop.shopName || "LWIN MOBILE";
-      const addr = shop.address || "နေပြည်တော် လယ်ဝေးမြို့နယ် သဲကောကြီး";
       shopPhone = shop.phone || "09-958400148";
-      const telHref = "tel:" + shopPhone.replace(/[^0-9+]/g, "");
-
-      document.title = `${name} - Catalog`;
+      const tel = "tel:" + shopPhone.replace(/[^0-9+]/g, "");
       document.getElementById("shopHeader").innerHTML = `
-        <div class="topbar-inner">
-          <div class="brand-row">
-            <div>
-              <h1 class="brand-title">${name}</h1>
-              <p class="brand-sub">${addr}</p>
-            </div>
-            <a class="call-pill" href="${telHref}">${shopPhone}</a>
-          </div>
-        </div>
-      `;
-      document.getElementById("callBottom").href = telHref;
+        <div class="topbar-inner"><div class="brand-row">
+          <div><h1 class="brand-title">${shop.shopName || "LWIN MOBILE"}</h1><p class="brand-sub">${shop.address || ""}</p></div>
+          <a class="call-pill" href="${tel}">${shopPhone}</a>
+        </div></div>`;
+      document.getElementById("callBottom").href = tel;
     }
 
     function renderChips() {
       const cats = [...new Set(products.map(p => String(p.category || "").trim()).filter(Boolean))];
       const bar = document.getElementById("chipsBar");
-      bar.innerHTML =
-        `<button class="chip ${activeCategory === "" ? "active" : ""}" data-cat="">အားလုံး</button>` +
+      bar.innerHTML = `<button class="chip ${activeCategory === "" ? "active" : ""}" data-cat="">အားလုံး</button>` +
         cats.map(c => `<button class="chip ${activeCategory === c ? "active" : ""}" data-cat="${c.replace(/"/g, "&quot;")}">${c}</button>`).join("");
-
-      bar.querySelectorAll(".chip").forEach(btn => {
-        btn.addEventListener("click", () => {
-          activeCategory = btn.dataset.cat || "";
-          renderChips();
-          renderGrid();
-        });
-      });
+      bar.querySelectorAll(".chip").forEach(b => b.onclick = () => { activeCategory = b.dataset.cat || ""; renderChips(); renderGrid(); });
     }
 
     function renderGrid() {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const grid = document.getElementById("grid");
-
-      const list = products.filter(p => {
-        const matchQ = !q || String(p.name || "").toLowerCase().includes(q) || String(p.category || "").toLowerCase().includes(q);
-        const matchC = !activeCategory || p.category === activeCategory;
-        return matchQ && matchC;
-      });
-
+      const list = products.filter(p => (!q || String(p.name || "").toLowerCase().includes(q) || String(p.category || "").toLowerCase().includes(q)) && (!activeCategory || p.category === activeCategory));
       document.getElementById("countTag").textContent = `${list.length} ခု`;
-
-      if (!list.length) {
-        grid.innerHTML = `<div class="empty">ကိုက်ညီသော ပစ္စည်း မတွေ့ပါ။</div>`;
-        return;
-      }
-
+      const grid = document.getElementById("grid");
+      if (!list.length) return void (grid.innerHTML = `<div class="empty">ကိုက်ညီသော ပစ္စည်း မတွေ့ပါ။</div>`);
       grid.innerHTML = list.map(p => {
-        const isPicked = picked.has(p.id);
-        const imgSrc = toDirectDriveImage(p.imageUrl);
-        const inStock = Boolean(p.inStock);
-        const badgeText = p.stockLabel || (inStock ? "လက်ကျန်ရှိ" : "ကုန်ပြီ");
-
-        return `
-          <article class="card">
-            <div class="media">
-              <span class="stock-badge ${inStock ? "ok" : "out"}">${badgeText}</span>
-              ${imgSrc
-                ? `<img src="${imgSrc}" alt="${p.name}" loading="lazy" onerror="this.outerHTML='<div class=placeholder>ပုံမရှိပါ</div>'" />`
-                : `<div class="placeholder">ပုံမရှိပါ</div>`}
-            </div>
-            <div class="body">
-              <div class="cat">${p.category || "General"}</div>
-              <div class="name">${p.name}</div>
-              <div class="price">${formatNum(p.price)} <span>ကျပ်</span></div>
-              <div class="action">
-                <button class="btn ${isPicked ? "picked" : ""}" ${!inStock ? "disabled" : ""} onclick="togglePick('${p.id}')">
-                  ${!inStock ? "လက်ကျန်ကုန်ပြီ" : (isPicked ? "ရွေးပြီးသား ✓" : "စုံစမ်းရန် ထည့်မည်")}
-                </button>
-              </div>
-            </div>
-          </article>
-        `;
+        const isPicked = picked.has(p.id), imgSrc = toDirectDriveImage(p.imageUrl), ok = Boolean(p.inStock);
+        return `<article class="card"><div class="media"><span class="stock-badge ${ok ? "ok" : "out"}">${p.stockLabel || (ok ? "လက်ကျန်ရှိ" : "ကုန်ပြီ")}</span>${imgSrc ? `<img src="${imgSrc}" alt="${p.name}" loading="lazy" onerror="this.outerHTML='<div class=placeholder>ပုံမရှိပါ</div>'" />` : `<div class="placeholder">ပုံမရှိပါ</div>`}</div><div class="body"><div class="cat">${p.category || "General"}</div><div class="name">${p.name}</div><div class="price">${fmt(p.price)} <span>ကျပ်</span></div><div class="action"><button class="btn ${isPicked ? "picked" : ""}" ${!ok ? "disabled" : ""} onclick="togglePick('${p.id}')">${!ok ? "လက်ကျန်ကုန်ပြီ" : (isPicked ? "ရွေးပြီးသား ✓" : "စုံစမ်းရန် ထည့်မည်")}</button></div></div></article>`;
       }).join("");
     }
 
-    function renderFloatingBar() {
+    function renderBar() {
       const bar = document.getElementById("floatingBar");
-      if (!picked.size) {
-        bar.style.display = "none";
-        return;
-      }
-      let sum = 0;
-      picked.forEach(item => { sum += Number(item.price || 0); });
+      if (!picked.size) return void (bar.style.display = "none");
+      let sum = 0; picked.forEach(i => sum += Number(i.price || 0));
       document.getElementById("pickedTitle").textContent = `ရွေးထားသော ပစ္စည်း ${picked.size} ခု`;
-      document.getElementById("pickedTotal").textContent = `ခန့်မှန်း ${formatNum(sum)} ကျပ်`;
+      document.getElementById("pickedTotal").textContent = `ခန့်မှန်း ${fmt(sum)} ကျပ်`;
       bar.style.display = "flex";
     }
 
-    function togglePick(id) {
+    window.togglePick = (id) => {
       const item = products.find(p => String(p.id) === String(id));
       if (!item) return;
-      if (picked.has(id)) picked.delete(id);
-      else picked.set(id, item);
-      renderGrid();
-      renderFloatingBar();
-    }
+      picked.has(id) ? picked.delete(id) : picked.set(id, item);
+      renderGrid(); renderBar();
+    };
 
     document.getElementById("searchInput").addEventListener("input", renderGrid);
-
     document.getElementById("copyBtn").addEventListener("click", async () => {
-      const lines = [...picked.values()].map(p => `• ${p.name} (${formatNum(p.price)} ကျပ်)`);
+      const lines = [...picked.values()].map(p => `• ${p.name} (${fmt(p.price)} ကျပ်)`);
       const text = `Lwin Mobile မှ ပစ္စည်းစုံစမ်းလိုပါသည်:\n${lines.join("\n")}\nဆက်သွယ်ရန်: ${shopPhone}`;
-      try {
-        await navigator.clipboard.writeText(text);
-        alert("စာသားကူးပြီးပါပြီ။ Messenger / Telegram / Viber မှာ Paste လုပ်ပြီး ပို့နိုင်ပါတယ်။");
-      } catch (_) {
-        prompt("ဒီစာသားကို ကူးပို့ပါ:", text);
-      }
+      try { await navigator.clipboard.writeText(text); alert("စာသားကူးပြီးပါပြီ။"); } catch (_) { prompt("ဒီစာသားကို ကူးပို့ပါ:", text); }
     });
 
-    async function loadCatalog() {
-      const currentScriptUrl = document.currentScript ? "" : "";
-      const res = await fetch(CATALOG_API_URL);
-      const data = await res.json();
-      renderShop(data.shop);
-      products = Array.isArray(data.products) ? data.products : [];
-      renderChips();
-      renderGrid();
-      renderFloatingBar();
-    }
-
-    // အရင် index.html ထဲက ကိုကို့ API URL ကို မေ့မသွားအောင် အောက်ပါအတိုင်း ပြန်ထည့်သုံးပါ
-    (async function init() {
+    (async () => {
       try {
-        if (CATALOG_API_URL.includes("AKfycbx-placeholder")) {
-          document.getElementById("grid").innerHTML = `<div class="empty">CATALOG_API_URL ကို ကိုကို့ Web App URL နဲ့ အစားထိုးပါ။</div>`;
-          return;
-        }
-        await loadCatalog();
-      } catch (err) {
-        document.getElementById("grid").innerHTML = `<div class="empty">ဒေတာ ဆွဲယူ၍မရပါ။</div>`;
+        const res = await fetch(API_URL);
+        const data = await res.json();
+        renderShop(data.shop);
+        products = Array.isArray(data.products) ? data.products : [];
+        renderChips(); renderGrid(); renderBar();
+      } catch (_) {
+        document.getElementById("grid").innerHTML = `<div class="empty">API_URL ကို စစ်ဆေးပါ။</div>`;
       }
     })();
   </script>
