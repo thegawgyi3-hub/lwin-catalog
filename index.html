@@ -26,7 +26,7 @@
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      padding-bottom: 92px;
+      padding-bottom: 96px;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -35,7 +35,7 @@
       background-size: 240% 240%;
       animation: headerFlow 9s ease-in-out infinite;
       color: #fff;
-      padding: 18px 16px 22px;
+      padding: 18px 16px 24px;
       position: sticky;
       top: 0;
       z-index: 20;
@@ -95,9 +95,32 @@
       white-space: nowrap;
       border: 1px solid rgba(255, 255, 255, 0.18);
       backdrop-filter: blur(6px);
-      transition: transform 0.2s ease, background 0.2s ease;
     }
-    .call-pill:active { transform: scale(0.95); background: rgba(255, 255, 255, 0.24); }
+
+    .social-row {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(15, 23, 42, 0.42);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .social-btn:active { transform: scale(0.95); }
+    .social-btn.viber { background: rgba(115, 96, 242, 0.88); }
+    .social-btn.tiktok { background: rgba(17, 24, 39, 0.88); }
+    .social-btn.telegram { background: rgba(34, 158, 217, 0.88); }
 
     @keyframes headerFlow {
       0%, 100% { background-position: 0% 50%; }
@@ -170,12 +193,10 @@
       white-space: nowrap;
       cursor: pointer;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
-      transition: all 0.18s ease;
     }
     .chip.active {
       background: var(--ink);
       color: #fff;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
     }
 
     .grid {
@@ -198,152 +219,63 @@
       box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
       display: flex;
       flex-direction: column;
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
-    .card:active { transform: scale(0.985); }
-
     .media {
       position: relative;
       aspect-ratio: 1 / 1;
       background: #f8fafc;
       overflow: hidden;
     }
-    .media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .media img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .media .placeholder {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted);
-      font-size: 12.5px;
-      font-weight: 600;
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); font-size: 12.5px; font-weight: 600;
     }
     .stock-badge {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 9px;
-      border-radius: 999px;
-      backdrop-filter: blur(6px);
+      position: absolute; top: 8px; left: 8px;
+      font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 999px;
     }
     .stock-badge.ok { background: rgba(220, 252, 231, 0.94); color: var(--ok-fg); }
     .stock-badge.out { background: rgba(254, 226, 226, 0.94); color: var(--out-fg); }
 
-    .body {
-      padding: 11px 12px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      flex: 1;
-    }
-    .cat {
-      font-size: 10.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      color: var(--brand-dark);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .body { padding: 11px 12px 12px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+    .cat { font-size: 10.5px; font-weight: 700; color: var(--brand-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .name {
-      font-size: 13.5px;
-      font-weight: 700;
-      line-height: 1.35;
-      color: var(--ink);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      min-height: 36px;
+      font-size: 13.5px; font-weight: 700; line-height: 1.35; color: var(--ink);
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 36px;
     }
-    .price {
-      margin-top: 2px;
-      font-size: 15.5px;
-      font-weight: 800;
-      color: #0f172a;
-    }
-    .price span {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--muted);
-    }
-    .action {
-      margin-top: auto;
-      padding-top: 6px;
-    }
+    .price { margin-top: 2px; font-size: 15.5px; font-weight: 800; }
+    .price span { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+    .action { margin-top: auto; padding-top: 6px; }
     .btn {
-      width: 100%;
-      border: 0;
-      border-radius: 12px;
-      padding: 9px 10px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      background: #0f172a;
-      color: #fff;
-      transition: background 0.15s ease;
+      width: 100%; border: 0; border-radius: 12px; padding: 9px 10px;
+      font-size: 12.5px; font-weight: 700; cursor: pointer; background: #0f172a; color: #fff;
     }
-    .btn.picked {
-      background: var(--brand);
-      color: #fff;
-    }
-    .btn:disabled {
-      background: #e2e8f0;
-      color: #94a3b8;
-      cursor: not-allowed;
-    }
+    .btn.picked { background: var(--brand); }
+    .btn:disabled { background: #e2e8f0; color: #94a3b8; cursor: not-allowed; }
 
     .floating-bar {
-      position: fixed;
-      left: 14px;
-      right: 14px;
-      bottom: 14px;
-      max-width: 932px;
-      margin: 0 auto;
-      background: rgba(15, 23, 42, 0.96);
-      color: #fff;
-      border-radius: 18px;
-      padding: 12px 14px;
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.32);
-      z-index: 30;
+      position: fixed; left: 14px; right: 14px; bottom: 14px;
+      max-width: 932px; margin: 0 auto;
+      background: rgba(15, 23, 42, 0.96); color: #fff;
+      border-radius: 18px; padding: 12px 14px;
+      display: none; align-items: center; justify-content: space-between; gap: 10px;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.32); z-index: 30;
     }
     .floating-meta strong { display: block; font-size: 14px; }
     .floating-meta span { font-size: 12px; color: #99f6e4; }
-    .floating-actions { display: flex; gap: 8px; }
+    .floating-actions { display: flex; gap: 6px; flex-wrap: wrap; }
     .pill-btn {
-      border: 0;
-      border-radius: 11px;
-      padding: 9px 12px;
-      font-size: 12.5px;
-      font-weight: 800;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
+      border: 0; border-radius: 11px; padding: 8px 10px;
+      font-size: 12px; font-weight: 800; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; color: #fff;
     }
-    .pill-copy { background: var(--brand); color: #fff; }
+    .pill-copy { background: var(--brand); }
+    .pill-viber { background: #7360f2; }
+    .pill-tg { background: #229ed9; }
     .pill-call { background: var(--accent); color: #0f172a; }
-
-    .empty {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 40px 16px;
-      color: var(--muted);
-      font-size: 14px;
-    }
+    .empty { grid-column: 1 / -1; text-align: center; padding: 40px 16px; color: var(--muted); font-size: 14px; }
   </style>
 </head>
 <body>
@@ -356,6 +288,7 @@
         </div>
         <a class="call-pill" id="callTop" href="tel:09958400148">09-958400148</a>
       </div>
+      <div class="social-row" id="socialRow"></div>
     </div>
   </header>
 
@@ -380,19 +313,41 @@
       <span id="pickedTotal">ခန့်မှန်း 0 ကျပ်</span>
     </div>
     <div class="floating-actions">
-      <button class="pill-btn pill-copy" id="copyBtn" type="button">စာသားကူးမည်</button>
-      <a class="pill-btn pill-call" id="callBottom" href="tel:09958400148">ဖုန်းဆက်မည်</a>
+      <button class="pill-btn pill-copy" id="copyBtn" type="button">ကူးမည်</button>
+      <a class="pill-btn pill-viber" id="viberBtn" href="#">Viber</a>
+      <a class="pill-btn pill-tg" id="tgBtn" href="#">Telegram</a>
+      <a class="pill-btn pill-call" id="callBottom" href="tel:09958400148">ဖုန်း</a>
     </div>
   </div>
 
   <script>
-    // ကိုကို့ Apps Script Web App URL (/exec?api=catalog) ကို ထည့်ပါ
     const API_URL = "https://script.google.com/macros/s/AKfycbyF2pliQWd8_hpCjQD-98j6Zewe7eiatibrSFrLvLm3n8Y1Bzeod05AqsGGJ9AQWFBC/exec?api=catalog";
+
+    const SOCIAL_LINKS = {
+      viber: "viber://chat?number=%2B959958400148",
+      tiktok: "https://www.tiktok.com/@lwinmobile19",
+      telegram: "https://t.me/Kyawzinoo567"
+    };
 
     let products = [];
     let activeCategory = "";
     let shopPhone = "09-958400148";
     const picked = new Map();
+
+    function renderSocial() {
+      const row = document.getElementById("socialRow");
+      const items = [
+        SOCIAL_LINKS.viber ? `<a class="social-btn viber" href="${SOCIAL_LINKS.viber}" target="_blank" rel="noopener">Viber</a>` : "",
+        SOCIAL_LINKS.tiktok ? `<a class="social-btn tiktok" href="${SOCIAL_LINKS.tiktok}" target="_blank" rel="noopener">TikTok</a>` : "",
+        SOCIAL_LINKS.telegram ? `<a class="social-btn telegram" href="${SOCIAL_LINKS.telegram}" target="_blank" rel="noopener">Telegram</a>` : ""
+      ].filter(Boolean).join("");
+      row.innerHTML = items;
+
+      const viberBtn = document.getElementById("viberBtn");
+      const tgBtn = document.getElementById("tgBtn");
+      if (viberBtn && SOCIAL_LINKS.viber) viberBtn.href = SOCIAL_LINKS.viber;
+      if (tgBtn && SOCIAL_LINKS.telegram) tgBtn.href = SOCIAL_LINKS.telegram;
+    }
 
     function toDirectDriveImage(url) {
       const s = String(url || "").trim();
@@ -425,9 +380,11 @@
             </div>
             <a class="call-pill" href="${telHref}">${shopPhone}</a>
           </div>
+          <div class="social-row" id="socialRow"></div>
         </div>
       `;
       document.getElementById("callBottom").href = telHref;
+      renderSocial();
     }
 
     function renderChips() {
@@ -521,11 +478,13 @@
       const text = `Lwin Mobile မှ ပစ္စည်းစုံစမ်းလိုပါသည်:\n${lines.join("\n")}\nဆက်သွယ်ရန်: ${shopPhone}`;
       try {
         await navigator.clipboard.writeText(text);
-        alert("စာသားကူးပြီးပါပြီ။ Messenger / Telegram / Viber မှာ Paste လုပ်ပြီး ပို့နိုင်ပါတယ်။");
+        alert("စာသားကူးပြီးပါပြီ။ Viber / Telegram / TikTok မှာ Paste လုပ်ပြီး ပို့နိုင်ပါတယ်။");
       } catch (_) {
         prompt("ဒီစာသားကို ကူးပို့ပါ:", text);
       }
     });
+
+    renderSocial();
 
     (async function init() {
       try {
