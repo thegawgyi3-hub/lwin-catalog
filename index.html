@@ -40,20 +40,39 @@
     }
 
     .topbar {
-      background: linear-gradient(120deg, #0f172a 0%, #134e4a 45%, #0f766e 75%, #0f172a 100%);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(45, 212, 191, 0.28), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.22), transparent 45%),
+        linear-gradient(125deg, #06131a 0%, #0b2e33 38%, #0f766e 72%, #071924 100%);
       background-size: 240% 240%;
-      animation: headerFlow 9s ease-in-out infinite;
+      animation: headerFlow 10s ease-in-out infinite;
       color: #fff;
-      padding: 16px 16px 24px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+      padding: 18px 16px 28px;
+      box-shadow: 0 12px 30px rgba(6, 19, 26, 0.34);
       overflow: hidden;
       position: relative;
+      border-bottom: 1px solid rgba(94, 234, 212, 0.28);
+    }
+    .topbar::before {
+      content: "";
+      position: absolute;
+      top: -60%;
+      left: -35%;
+      width: 55%;
+      height: 220%;
+      background: linear-gradient(105deg, transparent 25%, rgba(255, 255, 255, 0.14) 50%, transparent 75%);
+      transform: rotate(12deg);
+      animation: bannerSweep 6.5s ease-in-out infinite;
+      pointer-events: none;
     }
     .topbar::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 85% 20%, rgba(45, 212, 191, 0.22), transparent 45%);
+      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent 95%);
       pointer-events: none;
     }
     .topbar-inner { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; }
@@ -63,49 +82,85 @@
       align-items: flex-start;
       gap: 12px;
     }
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-emblem {
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      background: linear-gradient(145deg, rgba(45, 212, 191, 0.28), rgba(15, 23, 42, 0.72));
+      border: 1px solid rgba(153, 246, 228, 0.55);
+      box-shadow: 0 0 22px rgba(45, 212, 191, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      color: #ccfbf1;
+      flex-shrink: 0;
+    }
     .brand-title {
       margin: 0;
-      font-size: 21px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: linear-gradient(90deg, #ffffff 0%, #99f6e4 50%, #ffffff 100%);
-      background-size: 200% auto;
+      background: linear-gradient(90deg, #ffffff 0%, #5eead4 35%, #e0f2fe 65%, #ffffff 100%);
+      background-size: 220% auto;
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      animation: textShine 5.5s linear infinite;
+      animation: textShine 5s linear infinite;
+      filter: drop-shadow(0 2px 10px rgba(45, 212, 191, 0.32));
     }
     .live-dot {
       width: 9px;
       height: 9px;
       border-radius: 999px;
       background: #2dd4bf;
-      box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.75);
+      box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.85);
       animation: pulseDot 2s infinite;
       flex-shrink: 0;
     }
-    .brand-sub { margin: 5px 0 0; font-size: 12.5px; color: rgba(255, 255, 255, 0.82); line-height: 1.45; }
+    .brand-sub {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: rgba(226, 232, 240, 0.9);
+      line-height: 1.45;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.34);
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
     .call-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(255, 255, 255, 0.14));
+      color: #fef3c7;
       text-decoration: none;
-      padding: 8px 12px;
+      padding: 8px 13px;
       border-radius: 999px;
       font-size: 12.5px;
-      font-weight: 700;
+      font-weight: 800;
       white-space: nowrap;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(6px);
+      border: 1px solid rgba(253, 224, 71, 0.45);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+      backdrop-filter: blur(8px);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
+    .call-pill:active { transform: scale(0.95); }
 
     .social-row {
-      margin-top: 12px;
+      margin-top: 13px;
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
@@ -116,31 +171,39 @@
       gap: 6px;
       text-decoration: none;
       font-size: 12px;
-      font-weight: 700;
-      padding: 6px 12px;
+      font-weight: 800;
+      padding: 6px 13px;
       border-radius: 999px;
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(15, 23, 42, 0.42);
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(15, 23, 42, 0.48);
+      box-shadow: 0 4px 14px rgba(2, 6, 23, 0.25);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
       white-space: nowrap;
     }
+    .social-btn:hover { transform: translateY(-1px); }
     .social-btn:active { transform: scale(0.95); }
-    .social-btn.viber { background: rgba(115, 96, 242, 0.88); }
-    .social-btn.tiktok { background: rgba(17, 24, 39, 0.88); }
-    .social-btn.telegram { background: rgba(34, 158, 217, 0.88); }
+    .social-btn.viber { background: linear-gradient(135deg, #7c3aed, #6366f1); }
+    .social-btn.tiktok { background: linear-gradient(135deg, #0f172a, #1e293b); border-color: rgba(45, 212, 191, 0.45); }
+    .social-btn.telegram { background: linear-gradient(135deg, #0284c7, #38bdf8); }
 
     @keyframes headerFlow {
       0%, 100% { background-position: 0% 50%; }
       50% { background-position: 100% 50%; }
     }
+    @keyframes bannerSweep {
+      0%, 100% { left: -55%; opacity: 0; }
+      20% { opacity: 1; }
+      60% { left: 115%; opacity: 0.9; }
+      85%, 100% { left: 115%; opacity: 0; }
+    }
     @keyframes textShine {
       0% { background-position: 0% center; }
-      100% { background-position: 200% center; }
+      100% { background-position: 220% center; }
     }
     @keyframes pulseDot {
-      0% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.75); }
-      70% { box-shadow: 0 0 0 9px rgba(45, 212, 191, 0); }
+      0% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.85); }
+      70% { box-shadow: 0 0 0 10px rgba(45, 212, 191, 0); }
       100% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0); }
     }
     @keyframes pricePulse {
@@ -470,9 +533,12 @@
     <header class="topbar" id="shopHeader">
       <div class="topbar-inner">
         <div class="brand-row">
-          <div>
-            <h1 class="brand-title"><span class="live-dot"></span>LWIN MOBILE</h1>
-            <p class="brand-sub">နေပြည်တော် လယ်ဝေးမြို့နယ် သဲကောကြီး</p>
+          <div class="brand-box">
+            <div class="brand-emblem">LM</div>
+            <div>
+              <h1 class="brand-title"><span class="live-dot"></span>LWIN MOBILE</h1>
+              <p class="brand-sub">နေပြည်တော် လယ်ဝေးမြို့နယ် သဲကောကြီး</p>
+            </div>
           </div>
           <a class="call-pill" id="callTop" href="tel:09958400148">09-958400148</a>
         </div>
@@ -655,9 +721,12 @@
       document.getElementById("shopHeader").innerHTML = `
         <div class="topbar-inner">
           <div class="brand-row">
-            <div>
-              <h1 class="brand-title"><span class="live-dot"></span>${name}</h1>
-              <p class="brand-sub">${shopAddress}</p>
+            <div class="brand-box">
+              <div class="brand-emblem">LM</div>
+              <div>
+                <h1 class="brand-title"><span class="live-dot"></span>${name}</h1>
+                <p class="brand-sub">${shopAddress}</p>
+              </div>
             </div>
             <a class="call-pill" href="${telHref}">${shopPhone}</a>
           </div>
