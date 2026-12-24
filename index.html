@@ -26,7 +26,7 @@
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      padding-bottom: 116px;
+      padding-bottom: 120px;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -201,13 +201,14 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
     .chips {
       display: flex;
       gap: 8px;
       overflow-x: auto;
       scrollbar-width: none;
-      flex: 1;
+      flex: 1 1 220px;
     }
     .chips::-webkit-scrollbar { display: none; }
     .chip {
@@ -226,24 +227,25 @@
       background: var(--ink);
       color: #fff;
     }
-    .stock-toggle {
+    .tool-controls { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+    .sort-select, .stock-toggle, .refresh-btn {
       border: 1px solid var(--line);
       background: var(--surface);
       color: var(--ink);
-      padding: 7px 12px;
+      padding: 7px 11px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 800;
       white-space: nowrap;
       cursor: pointer;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
-      flex-shrink: 0;
     }
     .stock-toggle.active {
       background: var(--brand);
       color: #fff;
       border-color: var(--brand);
     }
+    .refresh-btn.spinning { opacity: 0.65; pointer-events: none; }
 
     .cache-note {
       max-width: 960px;
@@ -384,6 +386,7 @@
       .modal-card { grid-template-columns: 1fr; max-width: 440px; padding: 14px; gap: 14px; }
     }
     .modal-img-wrap {
+      position: relative;
       background: rgba(255, 255, 255, 0.14);
       border-radius: 12px;
       overflow: hidden;
@@ -391,6 +394,15 @@
       display: flex; align-items: center; justify-content: center;
     }
     .modal-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .modal-nav {
+      position: absolute; bottom: 10px; left: 10px; right: 10px;
+      display: flex; justify-content: space-between; pointer-events: none;
+    }
+    .modal-nav button {
+      pointer-events: auto;
+      border: 0; width: 34px; height: 34px; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.65); color: #fff; font-size: 16px; font-weight: 800; cursor: pointer;
+    }
     .modal-body {
       display: flex; flex-direction: column; gap: 12px; position: relative;
       padding-top: 2px;
@@ -442,7 +454,7 @@
     }
 
     .toast {
-      position: fixed; left: 50%; bottom: 132px; transform: translateX(-50%) translateY(16px);
+      position: fixed; left: 50%; bottom: 138px; transform: translateX(-50%) translateY(16px);
       background: #0f172a; color: #fff; border: 1px solid rgba(45, 212, 191, 0.45);
       padding: 10px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
       opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
@@ -479,7 +491,16 @@
       <nav class="chips" id="chipsBar" aria-label="Categories">
         <button class="chip active" data-cat="">အားလုံး</button>
       </nav>
-      <button class="stock-toggle" id="stockToggleBtn" type="button">လက်ကျန်ရှိသာ</button>
+      <div class="tool-controls">
+        <select class="sort-select" id="sortSelect" aria-label="Sort products">
+          <option value="default">စီစဉ်ရန်</option>
+          <option value="price-asc">စျေးနည်း → များ</option>
+          <option value="price-desc">စျေးများ → နည်း</option>
+          <option value="name-asc">နာမည် (A–Z)</option>
+        </select>
+        <button class="stock-toggle" id="stockToggleBtn" type="button">လက်ကျန်ရှိသာ</button>
+        <button class="refresh-btn" id="refreshBtn" type="button">ပြန်ဆွဲမည်</button>
+      </div>
     </div>
   </div>
 
@@ -512,6 +533,10 @@
     <div class="modal-card">
       <div class="modal-img-wrap">
         <img id="modalImg" src="" alt="" />
+        <div class="modal-nav">
+          <button id="modalPrev" type="button" aria-label="Previous">‹</button>
+          <button id="modalNext" type="button" aria-label="Next">›</button>
+        </div>
       </div>
       <div class="modal-body">
         <div class="modal-head">
@@ -539,7 +564,9 @@
   <script>
     const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyF2pliQWd8_hpCjQD-98j6Zewe7eiatibrSFrLvLm3n8Y1Bzeod05AqsGGJ9AQWFBC/exec";
     const API_URL = "https://script.google.com/macros/s/AKfycbyF2pliQWd8_hpCjQD-98j6Zewe7eiatibrSFrLvLm3n8Y1Bzeod05AqsGGJ9AQWFBC/exec?api=catalog";
+    const CATALOG_URL = "https://thegawgyi3-hub.github.io/lwin-catalog/";
     const CACHE_KEY = "lwin_mobile_catalog_cache_v1";
+    const PICKED_KEY = "lwin_mobile_picked_v1";
 
     const SOCIAL_LINKS = {
       viber: "viber://chat?number=%2B959958400148",
@@ -548,9 +575,12 @@
     };
 
     let products = [];
+    let visibleList = [];
     let activeCategory = "";
+    let sortMode = "default";
     let onlyInStock = false;
     let shopPhone = "09-958400148";
+    let shopAddress = "နေပြည်တော် လယ်ဝေးမြို့နယ် သဲကောကြီး";
     let modalProductId = null;
     const picked = new Map();
 
@@ -560,6 +590,29 @@
       el.classList.add("show");
       clearTimeout(showToast._t);
       showToast._t = setTimeout(() => el.classList.remove("show"), 2800);
+    }
+
+    function savePicked() {
+      try {
+        const arr = [...picked.entries()].map(([id, { qty }]) => [String(id), qty]);
+        localStorage.setItem(PICKED_KEY, JSON.stringify(arr));
+      } catch (_) {}
+    }
+
+    function restorePicked() {
+      try {
+        const raw = localStorage.getItem(PICKED_KEY);
+        if (!raw) return;
+        const arr = JSON.parse(raw);
+        if (!Array.isArray(arr)) return;
+        picked.clear();
+        arr.forEach(([id, qty]) => {
+          const item = products.find(p => String(p.id) === String(id));
+          if (item && item.inStock && Number(qty) > 0) {
+            picked.set(item.id, { item, qty: Number(qty) });
+          }
+        });
+      } catch (_) {}
     }
 
     function renderSocial() {
@@ -594,7 +647,7 @@
     function renderShop(shop) {
       if (!shop) return;
       const name = shop.shopName || "LWIN MOBILE";
-      const addr = shop.address || "နေပြည်တော် လယ်ဝေးမြို့နယ် သဲကောကြီး";
+      shopAddress = shop.address || "နေပြည်တော် လယ်ဝေးမြို့နယ် သဲကောကြီး";
       shopPhone = shop.phone || "09-958400148";
       const telHref = "tel:" + shopPhone.replace(/[^0-9+]/g, "");
 
@@ -604,7 +657,7 @@
           <div class="brand-row">
             <div>
               <h1 class="brand-title"><span class="live-dot"></span>${name}</h1>
-              <p class="brand-sub">${addr}</p>
+              <p class="brand-sub">${shopAddress}</p>
             </div>
             <a class="call-pill" href="${telHref}">${shopPhone}</a>
           </div>
@@ -631,25 +684,34 @@
       });
     }
 
+    function getSortedList(list) {
+      const arr = [...list];
+      if (sortMode === "price-asc") arr.sort((a, b) => Number(a.price || 0) - Number(b.price || 0));
+      else if (sortMode === "price-desc") arr.sort((a, b) => Number(b.price || 0) - Number(a.price || 0));
+      else if (sortMode === "name-asc") arr.sort((a, b) => String(a.name || "").localeCompare(String(b.name || "")));
+      return arr;
+    }
+
     function renderGrid() {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const grid = document.getElementById("grid");
 
-      const list = products.filter(p => {
+      const filtered = products.filter(p => {
         const matchQ = !q || String(p.name || "").toLowerCase().includes(q) || String(p.category || "").toLowerCase().includes(q);
         const matchC = !activeCategory || p.category === activeCategory;
         const matchS = !onlyInStock || Boolean(p.inStock);
         return matchQ && matchC && matchS;
       });
+      visibleList = getSortedList(filtered);
 
-      document.getElementById("countTag").textContent = `${list.length} ခု`;
+      document.getElementById("countTag").textContent = `${visibleList.length} ခု`;
 
-      if (!list.length) {
+      if (!visibleList.length) {
         grid.innerHTML = `<div class="empty">ကိုက်ညီသော ပစ္စည်း မတွေ့ပါ။</div>`;
         return;
       }
 
-      grid.innerHTML = list.map(p => {
+      grid.innerHTML = visibleList.map(p => {
         const entry = picked.get(p.id);
         const isPicked = Boolean(entry);
         const imgSrc = toDirectDriveImage(p.imageUrl);
@@ -713,6 +775,7 @@
       if (!item || !item.inStock) return;
       if (picked.has(id)) picked.delete(id);
       else picked.set(id, { item, qty: 1 });
+      savePicked();
       renderGrid();
       renderFloatingBar();
       syncModalButton();
@@ -724,6 +787,7 @@
       const next = entry.qty + delta;
       if (next <= 0) picked.delete(id);
       else entry.qty = next;
+      savePicked();
       renderGrid();
       renderFloatingBar();
       syncModalButton();
@@ -776,15 +840,31 @@
       document.getElementById("imgModal").classList.add("open");
     };
 
+    function stepModal(delta) {
+      if (!modalProductId || !visibleList.length) return;
+      const idx = visibleList.findIndex(p => String(p.id) === String(modalProductId));
+      if (idx === -1) return;
+      const nextIdx = (idx + delta + visibleList.length) % visibleList.length;
+      window.openModal(visibleList[nextIdx].id);
+    }
+
     function closeModal() {
       document.getElementById("imgModal").classList.remove("open");
       modalProductId = null;
     }
 
+    document.getElementById("modalPrev").addEventListener("click", (e) => { e.stopPropagation(); stepModal(-1); });
+    document.getElementById("modalNext").addEventListener("click", (e) => { e.stopPropagation(); stepModal(1); });
     document.getElementById("modalClose").addEventListener("click", closeModal);
     document.getElementById("modalDismissBtn").addEventListener("click", closeModal);
     document.getElementById("imgModal").addEventListener("click", (e) => {
       if (e.target.id === "imgModal") closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (!document.getElementById("imgModal").classList.contains("open")) return;
+      if (e.key === "Escape") closeModal();
+      else if (e.key === "ArrowLeft") stepModal(-1);
+      else if (e.key === "ArrowRight") stepModal(1);
     });
     document.getElementById("modalPickBtn").addEventListener("click", () => {
       if (modalProductId) window.togglePick(modalProductId);
@@ -792,10 +872,16 @@
 
     document.getElementById("clearBtn").addEventListener("click", () => {
       picked.clear();
+      savePicked();
       renderGrid();
       renderFloatingBar();
       syncModalButton();
       showToast("ရွေးထားသော ပစ္စည်းများ ရှင်းလိုက်ပါပြီ");
+    });
+
+    document.getElementById("sortSelect").addEventListener("change", (e) => {
+      sortMode = e.target.value;
+      renderGrid();
     });
 
     document.getElementById("stockToggleBtn").addEventListener("click", (e) => {
@@ -807,8 +893,19 @@
     document.getElementById("searchInput").addEventListener("input", renderGrid);
 
     document.getElementById("copyBtn").addEventListener("click", async () => {
-      const lines = [...picked.values()].map(({ item, qty }) => `• ${item.name} × ${qty} (${formatNum(Number(item.price || 0) * qty)} ကျပ်)`);
-      const text = `Lwin Mobile မှ ပစ္စည်းစုံစမ်းလိုပါသည်:\n${lines.join("\n")}\nဆက်သွယ်ရန်: ${shopPhone}`;
+      let sum = 0;
+      const lines = [...picked.values()].map(({ item, qty }) => {
+        const sub = Number(item.price || 0) * qty;
+        sum += sub;
+        return `• ${item.name} × ${qty} (${formatNum(sub)} ကျပ်)`;
+      });
+      const text =
+        `Lwin Mobile မှ ပစ္စည်းစုံစမ်းလိုပါသည်:\n` +
+        `${lines.join("\n")}\n` +
+        `ခန့်မှန်းစုစုပေါင်း: ${formatNum(sum)} ကျပ်\n` +
+        `ဆိုင်လိပ်စာ: ${shopAddress}\n` +
+        `ဆက်သွယ်ရန်: ${shopPhone}\n` +
+        `Catalog: ${CATALOG_URL}`;
       try {
         await navigator.clipboard.writeText(text);
         showToast("စာသားကူးပြီးပါပြီ — Viber / Telegram မှာ Paste ပို့နိုင်ပါတယ်");
@@ -821,22 +918,50 @@
       if (!data) return;
       renderShop(data.shop);
       products = Array.isArray(data.products) ? data.products : [];
+      restorePicked();
       renderChips();
       renderGrid();
       renderFloatingBar();
     }
 
+    async function fetchLiveCatalog(showSpin = false) {
+      const btn = document.getElementById("refreshBtn");
+      if (showSpin) btn.classList.add("spinning");
+      try {
+        const res = await fetch(API_URL + "&_t=" + Date.now());
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        applyCatalogData(data);
+        document.getElementById("cacheNote").style.display = "none";
+        try {
+          localStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), data }));
+        } catch (_) {}
+        if (showSpin) showToast("Live catalog အသစ်ပြန်ဆွဲပြီးပါပြီ");
+      } catch (err) {
+        const hasCached = Boolean(localStorage.getItem(CACHE_KEY));
+        if (!hasCached && !products.length) {
+          document.getElementById("grid").innerHTML = `<div class="empty">ဒေတာ ဆွဲယူ၍မရပါ။ URL နှင့် Deploy access ကို စစ်ဆေးပါ။</div>`;
+        } else {
+          document.getElementById("cacheNoteText").textContent = "Offline / Cache mode — နောက်ဆုံးသိမ်းထားသော စာရင်းကို ပြသနေပါသည်။";
+          document.getElementById("cacheNote").style.display = "block";
+        }
+        if (showSpin) showToast("Live data ပြန်ဆွဲ၍ မရပါ");
+      } finally {
+        if (showSpin) btn.classList.remove("spinning");
+      }
+    }
+
+    document.getElementById("refreshBtn").addEventListener("click", () => fetchLiveCatalog(true));
+
     renderSocial();
 
     (async function init() {
-      let usedCache = false;
       try {
         const raw = localStorage.getItem(CACHE_KEY);
         if (raw) {
           const cached = JSON.parse(raw);
           if (cached && cached.data) {
             applyCatalogData(cached.data);
-            usedCache = true;
             const note = document.getElementById("cacheNote");
             const timeStr = cached.savedAt ? new Date(cached.savedAt).toLocaleTimeString("en-GB") : "";
             document.getElementById("cacheNoteText").textContent = `Cached data ပြနေသည် (${timeStr}) — Live data ဆွဲယူနေပါသည်...`;
@@ -845,22 +970,7 @@
         }
       } catch (_) {}
 
-      try {
-        const res = await fetch(API_URL);
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const data = await res.json();
-        applyCatalogData(data);
-        document.getElementById("cacheNote").style.display = "none";
-        try {
-          localStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), data }));
-        } catch (_) {}
-      } catch (err) {
-        if (!usedCache) {
-          document.getElementById("grid").innerHTML = `<div class="empty">ဒေတာ ဆွဲယူ၍မရပါ။ URL နှင့် Deploy access ကို စစ်ဆေးပါ။</div>`;
-        } else {
-          document.getElementById("cacheNoteText").textContent = "Offline / Cache mode — နောက်ဆုံးသိမ်းထားသော စာရင်းကို ပြသနေပါသည်။";
-        }
-      }
+      await fetchLiveCatalog(false);
     })();
   </script>
 </body>
