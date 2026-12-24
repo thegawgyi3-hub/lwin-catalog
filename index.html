@@ -26,7 +26,7 @@
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      padding-bottom: 96px;
+      padding-bottom: 116px;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -139,7 +139,7 @@
     @keyframes pricePulse {
       0%, 100% {
         color: #0f766e;
-        opacity: 0.32;
+        opacity: 0.35;
         transform: scale(0.985);
         text-shadow: 0 0 0 rgba(13, 148, 136, 0);
       }
@@ -187,14 +187,20 @@
       white-space: nowrap;
     }
 
-    .chips {
+    .filter-row {
       max-width: 960px;
       margin: 12px auto 0;
       padding: 0 14px;
       display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .chips {
+      display: flex;
       gap: 8px;
       overflow-x: auto;
       scrollbar-width: none;
+      flex: 1;
     }
     .chips::-webkit-scrollbar { display: none; }
     .chip {
@@ -213,10 +219,44 @@
       background: var(--ink);
       color: #fff;
     }
+    .stock-toggle {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      flex-shrink: 0;
+    }
+    .stock-toggle.active {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+
+    .cache-note {
+      max-width: 960px;
+      margin: 10px auto 0;
+      padding: 0 14px;
+      display: none;
+    }
+    .cache-note-inner {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+    }
 
     .grid {
       max-width: 960px;
-      margin: 14px auto 0;
+      margin: 12px auto 0;
       padding: 0 14px;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -240,6 +280,7 @@
       aspect-ratio: 1 / 1;
       background: #f8fafc;
       overflow: hidden;
+      cursor: pointer;
     }
     .media img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .media .placeholder {
@@ -278,25 +319,73 @@
     .btn:disabled { background: #e2e8f0; color: #94a3b8; cursor: not-allowed; }
 
     .floating-bar {
-      position: fixed; left: 14px; right: 14px; bottom: 14px;
-      max-width: 932px; margin: 0 auto;
-      background: rgba(15, 23, 42, 0.96); color: #fff;
-      border-radius: 18px; padding: 12px 14px;
-      display: none; align-items: center; justify-content: space-between; gap: 10px;
-      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.32); z-index: 30;
+      position: fixed; left: 12px; right: 12px; bottom: 12px;
+      max-width: 936px; margin: 0 auto;
+      background: rgba(15, 23, 42, 0.97); color: #fff;
+      border-radius: 18px; padding: 11px 13px;
+      display: none; flex-direction: column; gap: 9px;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.35); z-index: 30;
     }
-    .floating-meta strong { display: block; font-size: 14px; }
+    .floating-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .floating-meta strong { display: block; font-size: 13.5px; }
     .floating-meta span { font-size: 12px; color: #99f6e4; }
-    .floating-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .picked-list {
+      display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+    }
+    .picked-list::-webkit-scrollbar { display: none; }
+    .qty-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px; padding: 4px 8px; font-size: 11.5px; white-space: nowrap;
+    }
+    .qty-chip button {
+      border: 0; background: rgba(255, 255, 255, 0.22); color: #fff;
+      width: 18px; height: 18px; border-radius: 999px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .floating-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .pill-btn {
       border: 0; border-radius: 11px; padding: 8px 10px;
       font-size: 12px; font-weight: 800; cursor: pointer; text-decoration: none;
       display: inline-flex; align-items: center; color: #fff;
     }
     .pill-copy { background: var(--brand); }
+    .pill-clear { background: #475569; }
     .pill-viber { background: #7360f2; }
     .pill-tg { background: #229ed9; }
     .pill-call { background: var(--accent); color: #0f172a; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78);
+      display: none; align-items: center; justify-content: center;
+      padding: 16px; z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%; max-width: 440px; background: var(--surface); border-radius: 20px;
+      overflow: hidden; box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+    }
+    .modal-img-wrap { position: relative; background: #0f172a; aspect-ratio: 4 / 3; }
+    .modal-img-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .modal-close {
+      position: absolute; top: 10px; right: 10px;
+      border: 0; width: 34px; height: 34px; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.75); color: #fff; font-size: 18px; cursor: pointer;
+    }
+    .modal-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; }
+    .modal-title { margin: 0; font-size: 17px; font-weight: 800; }
+    .modal-price { font-size: 18px; font-weight: 800; color: var(--brand-dark); }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 132px; transform: translateX(-50%) translateY(16px);
+      background: #0f172a; color: #fff; border: 1px solid rgba(45, 212, 191, 0.45);
+      padding: 10px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
     .empty { grid-column: 1 / -1; text-align: center; padding: 40px 16px; color: var(--muted); font-size: 14px; }
   </style>
 </head>
@@ -321,19 +410,30 @@
     </div>
   </div>
 
-  <nav class="chips" id="chipsBar" aria-label="Categories">
-    <button class="chip active" data-cat="">အားလုံး</button>
-  </nav>
+  <div class="filter-row">
+    <nav class="chips" id="chipsBar" aria-label="Categories">
+      <button class="chip active" data-cat="">အားလုံး</button>
+    </nav>
+    <button class="stock-toggle" id="stockToggleBtn" type="button">လက်ကျန်ရှိသာ</button>
+  </div>
+
+  <div class="cache-note" id="cacheNote">
+    <div class="cache-note-inner" id="cacheNoteText"></div>
+  </div>
 
   <main class="grid" id="grid">
     <div class="empty">ပစ္စည်းစာရင်း ဆွဲယူနေပါသည်...</div>
   </main>
 
   <div class="floating-bar" id="floatingBar">
-    <div class="floating-meta">
-      <strong id="pickedTitle">ရွေးထားသော ပစ္စည်း 0 ခု</strong>
-      <span id="pickedTotal">ခန့်မှန်း 0 ကျပ်</span>
+    <div class="floating-top">
+      <div class="floating-meta">
+        <strong id="pickedTitle">ရွေးထားသော ပစ္စည်း 0 ခု</strong>
+        <span id="pickedTotal">ခန့်မှန်း 0 ကျပ်</span>
+      </div>
+      <button class="pill-btn pill-clear" id="clearBtn" type="button">ရှင်းမည်</button>
     </div>
+    <div class="picked-list" id="pickedList"></div>
     <div class="floating-actions">
       <button class="pill-btn pill-copy" id="copyBtn" type="button">ကူးမည်</button>
       <a class="pill-btn pill-viber" id="viberBtn" href="#">Viber မှ ဆက်သွယ်ရန်</a>
@@ -342,9 +442,27 @@
     </div>
   </div>
 
+  <div class="modal-backdrop" id="imgModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-img-wrap">
+        <img id="modalImg" src="" alt="" />
+        <button class="modal-close" id="modalClose" type="button" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="cat" id="modalCat"></div>
+        <h2 class="modal-title" id="modalName"></h2>
+        <div class="modal-price" id="modalPrice"></div>
+        <button class="btn" id="modalPickBtn" type="button">စုံစမ်းရန် ထည့်မည်</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
   <script>
     const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyF2pliQWd8_hpCjQD-98j6Zewe7eiatibrSFrLvLm3n8Y1Bzeod05AqsGGJ9AQWFBC/exec";
     const API_URL = "https://script.google.com/macros/s/AKfycbyF2pliQWd8_hpCjQD-98j6Zewe7eiatibrSFrLvLm3n8Y1Bzeod05AqsGGJ9AQWFBC/exec?api=catalog";
+    const CACHE_KEY = "lwin_mobile_catalog_cache_v1";
 
     const SOCIAL_LINKS = {
       viber: "viber://chat?number=%2B959958400148",
@@ -354,8 +472,18 @@
 
     let products = [];
     let activeCategory = "";
+    let onlyInStock = false;
     let shopPhone = "09-958400148";
-    const picked = new Map();
+    let modalProductId = null;
+    const picked = new Map(); // id -> { item, qty }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2800);
+    }
 
     function renderSocial() {
       const row = document.getElementById("socialRow");
@@ -433,7 +561,8 @@
       const list = products.filter(p => {
         const matchQ = !q || String(p.name || "").toLowerCase().includes(q) || String(p.category || "").toLowerCase().includes(q);
         const matchC = !activeCategory || p.category === activeCategory;
-        return matchQ && matchC;
+        const matchS = !onlyInStock || Boolean(p.inStock);
+        return matchQ && matchC && matchS;
       });
 
       document.getElementById("countTag").textContent = `${list.length} ခု`;
@@ -444,14 +573,15 @@
       }
 
       grid.innerHTML = list.map(p => {
-        const isPicked = picked.has(p.id);
+        const entry = picked.get(p.id);
+        const isPicked = Boolean(entry);
         const imgSrc = toDirectDriveImage(p.imageUrl);
         const inStock = Boolean(p.inStock);
         const badgeText = p.stockLabel || (inStock ? "လက်ကျန်ရှိ" : "ကုန်ပြီ");
 
         return `
           <article class="card">
-            <div class="media">
+            <div class="media" onclick="openModal('${p.id}')">
               <span class="stock-badge ${inStock ? "ok" : "out"}">${badgeText}</span>
               ${imgSrc
                 ? `<img src="${imgSrc}" alt="${p.name}" loading="lazy" onerror="this.outerHTML='<div class=placeholder>ပုံမရှိပါ</div>'" />`
@@ -463,7 +593,7 @@
               <div class="price">${formatNum(p.price)} <span>ကျပ်</span></div>
               <div class="action">
                 <button class="btn ${isPicked ? "picked" : ""}" ${!inStock ? "disabled" : ""} onclick="togglePick('${p.id}')">
-                  ${!inStock ? "လက်ကျန်ကုန်ပြီ" : (isPicked ? "ရွေးပြီးသား ✓" : "စုံစမ်းရန် ထည့်မည်")}
+                  ${!inStock ? "လက်ကျန်ကုန်ပြီ" : (isPicked ? `ရွေးပြီးသား (${entry.qty}) ✓` : "စုံစမ်းရန် ထည့်မည်")}
                 </button>
               </div>
             </div>
@@ -478,49 +608,157 @@
         bar.style.display = "none";
         return;
       }
+      let totalQty = 0;
       let sum = 0;
-      picked.forEach(item => { sum += Number(item.price || 0); });
-      document.getElementById("pickedTitle").textContent = `ရွေးထားသော ပစ္စည်း ${picked.size} ခု`;
+      const chips = [];
+
+      picked.forEach(({ item, qty }, id) => {
+        totalQty += qty;
+        sum += Number(item.price || 0) * qty;
+        chips.push(`
+          <span class="qty-chip">
+            <span>${item.name}</span>
+            <button type="button" onclick="changeQty('${id}', -1)">−</button>
+            <strong>${qty}</strong>
+            <button type="button" onclick="changeQty('${id}', 1)">+</button>
+          </span>
+        `);
+      });
+
+      document.getElementById("pickedTitle").textContent = `ရွေးထားသော ပစ္စည်း ${picked.size} မျိုး (${totalQty} ခု)`;
       document.getElementById("pickedTotal").textContent = `ခန့်မှန်း ${formatNum(sum)} ကျပ်`;
+      document.getElementById("pickedList").innerHTML = chips.join("");
       bar.style.display = "flex";
     }
 
     window.togglePick = function(id) {
       const item = products.find(p => String(p.id) === String(id));
-      if (!item) return;
+      if (!item || !item.inStock) return;
       if (picked.has(id)) picked.delete(id);
-      else picked.set(id, item);
+      else picked.set(id, { item, qty: 1 });
       renderGrid();
       renderFloatingBar();
+      syncModalButton();
     };
+
+    window.changeQty = function(id, delta) {
+      const entry = picked.get(id);
+      if (!entry) return;
+      const next = entry.qty + delta;
+      if (next <= 0) picked.delete(id);
+      else entry.qty = next;
+      renderGrid();
+      renderFloatingBar();
+      syncModalButton();
+    };
+
+    function syncModalButton() {
+      const btn = document.getElementById("modalPickBtn");
+      if (!modalProductId) return;
+      const item = products.find(p => String(p.id) === String(modalProductId));
+      if (!item) return;
+      const entry = picked.get(item.id);
+      btn.disabled = !item.inStock;
+      btn.className = `btn ${entry ? "picked" : ""}`;
+      btn.textContent = !item.inStock ? "လက်ကျန်ကုန်ပြီ" : (entry ? `ရွေးပြီးသား (${entry.qty}) ✓` : "စုံစမ်းရန် ထည့်မည်");
+    }
+
+    window.openModal = function(id) {
+      const item = products.find(p => String(p.id) === String(id));
+      if (!item) return;
+      modalProductId = item.id;
+      const imgSrc = toDirectDriveImage(item.imageUrl);
+      document.getElementById("modalImg").src = imgSrc || "";
+      document.getElementById("modalCat").textContent = item.category || "General";
+      document.getElementById("modalName").textContent = item.name;
+      document.getElementById("modalPrice").textContent = `${formatNum(item.price)} ကျပ်`;
+      syncModalButton();
+      document.getElementById("imgModal").classList.add("open");
+    };
+
+    function closeModal() {
+      document.getElementById("imgModal").classList.remove("open");
+      modalProductId = null;
+    }
+
+    document.getElementById("modalClose").addEventListener("click", closeModal);
+    document.getElementById("imgModal").addEventListener("click", (e) => {
+      if (e.target.id === "imgModal") closeModal();
+    });
+    document.getElementById("modalPickBtn").addEventListener("click", () => {
+      if (modalProductId) window.togglePick(modalProductId);
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      picked.clear();
+      renderGrid();
+      renderFloatingBar();
+      syncModalButton();
+      showToast("ရွေးထားသော ပစ္စည်းများ ရှင်းလိုက်ပါပြီ");
+    });
+
+    document.getElementById("stockToggleBtn").addEventListener("click", (e) => {
+      onlyInStock = !onlyInStock;
+      e.currentTarget.classList.toggle("active", onlyInStock);
+      renderGrid();
+    });
 
     document.getElementById("searchInput").addEventListener("input", renderGrid);
 
     document.getElementById("copyBtn").addEventListener("click", async () => {
-      const lines = [...picked.values()].map(p => `• ${p.name} (${formatNum(p.price)} ကျပ်)`);
+      const lines = [...picked.values()].map(({ item, qty }) => `• ${item.name} × ${qty} (${formatNum(Number(item.price || 0) * qty)} ကျပ်)`);
       const text = `Lwin Mobile မှ ပစ္စည်းစုံစမ်းလိုပါသည်:\n${lines.join("\n")}\nဆက်သွယ်ရန်: ${shopPhone}`;
       try {
         await navigator.clipboard.writeText(text);
-        alert("စာသားကူးပြီးပါပြီ။ Viber / Telegram / TikTok မှာ Paste လုပ်ပြီး ပို့နိုင်ပါတယ်။");
+        showToast("စာသားကူးပြီးပါပြီ — Viber / Telegram မှာ Paste ပို့နိုင်ပါတယ်");
       } catch (_) {
         prompt("ဒီစာသားကို ကူးပို့ပါ:", text);
       }
     });
 
+    function applyCatalogData(data) {
+      if (!data) return;
+      renderShop(data.shop);
+      products = Array.isArray(data.products) ? data.products : [];
+      renderChips();
+      renderGrid();
+      renderFloatingBar();
+    }
+
     renderSocial();
 
     (async function init() {
+      let usedCache = false;
+      try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (raw) {
+          const cached = JSON.parse(raw);
+          if (cached && cached.data) {
+            applyCatalogData(cached.data);
+            usedCache = true;
+            const note = document.getElementById("cacheNote");
+            const timeStr = cached.savedAt ? new Date(cached.savedAt).toLocaleTimeString("en-GB") : "";
+            document.getElementById("cacheNoteText").textContent = `Cached data ပြနေသည် (${timeStr}) — Live data ဆွဲယူနေပါသည်...`;
+            note.style.display = "block";
+          }
+        }
+      } catch (_) {}
+
       try {
         const res = await fetch(API_URL);
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
-        renderShop(data.shop);
-        products = Array.isArray(data.products) ? data.products : [];
-        renderChips();
-        renderGrid();
-        renderFloatingBar();
+        applyCatalogData(data);
+        document.getElementById("cacheNote").style.display = "none";
+        try {
+          localStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), data }));
+        } catch (_) {}
       } catch (err) {
-        document.getElementById("grid").innerHTML = `<div class="empty">ဒေတာ ဆွဲယူ၍မရပါ။ URL နှင့် Deploy access ကို စစ်ဆေးပါ။</div>`;
+        if (!usedCache) {
+          document.getElementById("grid").innerHTML = `<div class="empty">ဒေတာ ဆွဲယူ၍မရပါ။ URL နှင့် Deploy access ကို စစ်ဆေးပါ။</div>`;
+        } else {
+          document.getElementById("cacheNoteText").textContent = "Offline / Cache mode — နောက်ဆုံးသိမ်းထားသော စာရင်းကို ပြသနေပါသည်။";
+        }
       }
     })();
   </script>
