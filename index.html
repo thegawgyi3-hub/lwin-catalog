@@ -315,17 +315,18 @@
     <div class="floating-actions">
       <button class="pill-btn pill-copy" id="copyBtn" type="button">ကူးမည်</button>
       <a class="pill-btn pill-viber" id="viberBtn" href="#">Viber</a>
-      <a class="pill-btn pill-tg" id="tgBtn" href="#">Telegram</a>
+      <a class="pill-btn pill-tg" id="tgBtn" href="#">Telegram မှ ဆက်သွယ်ရန်</a>
       <a class="pill-btn pill-call" id="callBottom" href="tel:09958400148">ဖုန်း</a>
     </div>
   </div>
 
   <script>
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyF2pliQWd8_hpCjQD-98j6Zewe7eiatibrSFrLvLm3n8Y1Bzeod05AqsGGJ9AQWFBC/exec";
     const API_URL = "https://script.google.com/macros/s/AKfycbyF2pliQWd8_hpCjQD-98j6Zewe7eiatibrSFrLvLm3n8Y1Bzeod05AqsGGJ9AQWFBC/exec?api=catalog";
 
     const SOCIAL_LINKS = {
       viber: "viber://chat?number=%2B959958400148",
-      tiktok: "https://www.tiktok.com/@lwinmobile19",
+      tiktok: "https://www.tiktok.com/@lwinmobile19?lang=en",
       telegram: "https://t.me/Kyawzinoo567"
     };
 
@@ -339,7 +340,7 @@
       const items = [
         SOCIAL_LINKS.viber ? `<a class="social-btn viber" href="${SOCIAL_LINKS.viber}" target="_blank" rel="noopener">Viber</a>` : "",
         SOCIAL_LINKS.tiktok ? `<a class="social-btn tiktok" href="${SOCIAL_LINKS.tiktok}" target="_blank" rel="noopener">TikTok</a>` : "",
-        SOCIAL_LINKS.telegram ? `<a class="social-btn telegram" href="${SOCIAL_LINKS.telegram}" target="_blank" rel="noopener">Telegram</a>` : ""
+        SOCIAL_LINKS.telegram ? `<a class="social-btn telegram" href="${SOCIAL_LINKS.telegram}" target="_blank" rel="noopener">Telegram မှ ဆက်သွယ်ရန်</a>` : ""
       ].filter(Boolean).join("");
       row.innerHTML = items;
 
@@ -488,10 +489,6 @@
 
     (async function init() {
       try {
-        if (!API_URL || API_URL.includes("YOUR_DEPLOYMENT_ID")) {
-          document.getElementById("grid").innerHTML = `<div class="empty">API_URL ကို ကိုကို့ Web App URL နဲ့ အစားထိုးပါ။</div>`;
-          return;
-        }
         const res = await fetch(API_URL);
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
