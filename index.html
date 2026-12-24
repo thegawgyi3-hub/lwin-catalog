@@ -356,7 +356,7 @@
     .pill-tg { background: #229ed9; }
     .pill-call { background: var(--accent); color: #0f172a; }
 
-    /* Horizontal Detail Modal (matches reference screenshot) */
+    /* Horizontal Detail Modal */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
       backdrop-filter: blur(4px);
@@ -408,8 +408,17 @@
       background: rgba(255, 255, 255, 0.14);
       border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 12px; padding: 12px 14px;
-      font-size: 13.5px; line-height: 1.55; color: #f8fafc;
+      font-size: 13.5px; line-height: 1.6; color: #f8fafc;
       min-height: 76px;
+      white-space: pre-line;
+    }
+    .modal-specs-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      color: #bae6fd;
+      margin-bottom: 4px;
     }
     .modal-actions {
       margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
@@ -504,7 +513,10 @@
           <span class="modal-pill" id="modalPrice"></span>
           <span class="modal-pill" id="modalStock"></span>
         </div>
-        <div class="modal-desc" id="modalDesc"></div>
+        <div class="modal-desc">
+          <span class="modal-specs-label">Specs</span>
+          <div id="modalDesc"></div>
+        </div>
         <div class="modal-actions">
           <button class="modal-add-btn" id="modalPickBtn" type="button">+ စုံစမ်းရန် ထည့်မည်</button>
           <button class="modal-close-btn" id="modalDismissBtn" type="button">ပိတ်မည်</button>
@@ -721,6 +733,20 @@
         : (entry ? `ရွေးပြီးသား (${entry.qty}) ✓` : "+ စုံစမ်းရန် ထည့်မည်");
     }
 
+    function getSheetSpecs(item) {
+      const raw =
+        item.specs ??
+        item.Specs ??
+        item.spec ??
+        item.h ??
+        item.H ??
+        item.description ??
+        item.details ??
+        item.note ??
+        "";
+      return String(raw || "").trim();
+    }
+
     window.openModal = function(id) {
       const item = products.find(p => String(p.id) === String(id));
       if (!item) return;
@@ -730,13 +756,13 @@
       const stockText = stockQty !== undefined && stockQty !== null && stockQty !== ""
         ? `လက်ကျန်: ${stockQty}`
         : (item.stockLabel || (item.inStock ? "လက်ကျန်ရှိ" : "ကုန်ပြီ"));
-      const descText = item.description || item.details || item.note || `${item.category || "General"} — ${item.name}`;
+      const specsText = getSheetSpecs(item) || "Specs အချက်အလက် မထည့်ရသေးပါ။";
 
       document.getElementById("modalImg").src = imgSrc || "";
       document.getElementById("modalName").textContent = item.name;
       document.getElementById("modalPrice").textContent = `${formatNum(item.price)} ကျပ်`;
       document.getElementById("modalStock").textContent = stockText;
-      document.getElementById("modalDesc").textContent = descText;
+      document.getElementById("modalDesc").textContent = specsText;
       syncModalButton();
       document.getElementById("imgModal").classList.add("open");
     };
