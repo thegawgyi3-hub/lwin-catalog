@@ -30,180 +30,128 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    .sticky-stack {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: var(--bg);
-      padding-bottom: 8px;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
-    }
-
     .topbar {
-      background:
-        radial-gradient(circle at 12% 18%, rgba(45, 212, 191, 0.28), transparent 42%),
-        radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.22), transparent 45%),
-        linear-gradient(125deg, #06131a 0%, #0b2e33 38%, #0f766e 72%, #071924 100%);
+      background: linear-gradient(120deg, #0f172a 0%, #134e4a 45%, #0f766e 75%, #0f172a 100%);
       background-size: 240% 240%;
-      animation: headerFlow 10s ease-in-out infinite;
+      animation: headerFlow 9s ease-in-out infinite;
       color: #fff;
-      padding: 18px 16px 28px;
-      box-shadow: 0 12px 30px rgba(6, 19, 26, 0.34);
+      padding: 12px 14px 20px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.16);
       overflow: hidden;
       position: relative;
-      border-bottom: 1px solid rgba(94, 234, 212, 0.28);
-    }
-    .topbar::before {
-      content: "";
-      position: absolute;
-      top: -60%;
-      left: -35%;
-      width: 55%;
-      height: 220%;
-      background: linear-gradient(105deg, transparent 25%, rgba(255, 255, 255, 0.14) 50%, transparent 75%);
-      transform: rotate(12deg);
-      animation: bannerSweep 6.5s ease-in-out infinite;
-      pointer-events: none;
+      border-bottom: 1px solid rgba(94, 234, 212, 0.25);
     }
     .topbar::after {
       content: "";
       position: absolute;
       inset: 0;
-      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-                        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-      background-size: 26px 26px;
-      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), transparent 95%);
+      background: radial-gradient(circle at 85% 20%, rgba(45, 212, 191, 0.2), transparent 45%);
       pointer-events: none;
     }
     .topbar-inner { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; }
     .brand-row {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-    }
-    .brand-box {
-      display: flex;
       align-items: center;
-      gap: 12px;
-    }
-    .brand-emblem {
-      width: 46px;
-      height: 46px;
-      border-radius: 15px;
-      background: linear-gradient(145deg, rgba(45, 212, 191, 0.28), rgba(15, 23, 42, 0.72));
-      border: 1px solid rgba(153, 246, 228, 0.55);
-      box-shadow: 0 0 22px rgba(45, 212, 191, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-      display: grid;
-      place-items: center;
-      font-size: 16px;
-      font-weight: 900;
-      letter-spacing: -0.5px;
-      color: #ccfbf1;
-      flex-shrink: 0;
+      gap: 10px;
     }
     .brand-title {
       margin: 0;
-      font-size: 22px;
-      font-weight: 900;
-      letter-spacing: 0.8px;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: linear-gradient(90deg, #ffffff 0%, #5eead4 35%, #e0f2fe 65%, #ffffff 100%);
-      background-size: 220% auto;
+      gap: 7px;
+      background: linear-gradient(90deg, #ffffff 0%, #99f6e4 50%, #ffffff 100%);
+      background-size: 200% auto;
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      animation: textShine 5s linear infinite;
-      filter: drop-shadow(0 2px 10px rgba(45, 212, 191, 0.32));
+      animation: textShine 5.5s linear infinite;
     }
     .live-dot {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 999px;
       background: #2dd4bf;
-      box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.85);
+      box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.75);
       animation: pulseDot 2s infinite;
       flex-shrink: 0;
     }
     .brand-sub {
-      margin: 4px 0 0;
-      font-size: 12px;
-      color: rgba(226, 232, 240, 0.9);
-      line-height: 1.45;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(15, 23, 42, 0.34);
-      padding: 2px 9px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.84);
+      line-height: 1.35;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .call-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(255, 255, 255, 0.14));
-      color: #fef3c7;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
       text-decoration: none;
-      padding: 8px 13px;
+      padding: 6px 10px;
       border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 800;
+      font-size: 11.5px;
+      font-weight: 700;
       white-space: nowrap;
-      border: 1px solid rgba(253, 224, 71, 0.45);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
-      backdrop-filter: blur(8px);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(6px);
+      flex-shrink: 0;
     }
-    .call-pill:active { transform: scale(0.95); }
 
     .social-row {
-      margin-top: 13px;
+      margin-top: 8px;
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
     }
     .social-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       text-decoration: none;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 6px 13px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
       border-radius: 999px;
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(15, 23, 42, 0.48);
-      box-shadow: 0 4px 14px rgba(2, 6, 23, 0.25);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(15, 23, 42, 0.45);
+      transition: transform 0.15s ease;
       white-space: nowrap;
     }
-    .social-btn:hover { transform: translateY(-1px); }
     .social-btn:active { transform: scale(0.95); }
-    .social-btn.viber { background: linear-gradient(135deg, #7c3aed, #6366f1); }
-    .social-btn.tiktok { background: linear-gradient(135deg, #0f172a, #1e293b); border-color: rgba(45, 212, 191, 0.45); }
-    .social-btn.telegram { background: linear-gradient(135deg, #0284c7, #38bdf8); }
+    .social-btn.viber { background: rgba(115, 96, 242, 0.9); }
+    .social-btn.tiktok { background: rgba(17, 24, 39, 0.9); }
+    .social-btn.telegram { background: rgba(34, 158, 217, 0.9); }
+
+    .sticky-controls {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg);
+      padding-bottom: 6px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+    }
 
     @keyframes headerFlow {
       0%, 100% { background-position: 0% 50%; }
       50% { background-position: 100% 50%; }
     }
-    @keyframes bannerSweep {
-      0%, 100% { left: -55%; opacity: 0; }
-      20% { opacity: 1; }
-      60% { left: 115%; opacity: 0.9; }
-      85%, 100% { left: 115%; opacity: 0; }
-    }
     @keyframes textShine {
       0% { background-position: 0% center; }
-      100% { background-position: 220% center; }
+      100% { background-position: 200% center; }
     }
     @keyframes pulseDot {
-      0% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.85); }
-      70% { box-shadow: 0 0 0 10px rgba(45, 212, 191, 0); }
+      0% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.75); }
+      70% { box-shadow: 0 0 0 9px rgba(45, 212, 191, 0); }
       100% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0); }
     }
     @keyframes pricePulse {
@@ -223,141 +171,107 @@
 
     .search-wrap {
       max-width: 960px;
-      margin: -16px auto 0;
+      margin: -13px auto 0;
       padding: 0 14px;
       position: relative;
       z-index: 25;
     }
     .search-box {
       background: var(--surface);
-      border-radius: 16px;
-      padding: 5px 12px;
+      border-radius: 14px;
+      padding: 4px 11px;
       display: flex;
       align-items: center;
       gap: 8px;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.1);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.09);
       border: 1px solid var(--line);
     }
     .search-box input {
       width: 100%;
       border: 0;
       outline: 0;
-      font-size: 15px;
-      padding: 7px 4px;
+      font-size: 14.5px;
+      padding: 6px 4px;
       background: transparent;
       color: var(--ink);
     }
     .count-tag {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--brand-dark);
       background: #f0fdfa;
-      padding: 5px 10px;
+      padding: 4px 9px;
       border-radius: 999px;
       white-space: nowrap;
     }
 
     .filter-row {
       max-width: 960px;
-      margin: 10px auto 0;
+      margin: 8px auto 0;
       padding: 0 14px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
     }
     .chips {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       overflow-x: auto;
       scrollbar-width: none;
-      flex: 1 1 220px;
+      flex: 1 1 200px;
     }
     .chips::-webkit-scrollbar { display: none; }
     .chip {
       border: 0;
       background: var(--surface);
       color: var(--muted);
-      padding: 7px 13px;
+      padding: 6px 12px;
       border-radius: 999px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       white-space: nowrap;
       cursor: pointer;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
     }
-    .chip.active {
-      background: var(--ink);
-      color: #fff;
-    }
+    .chip.active { background: var(--ink); color: #fff; }
     .tool-controls { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
     .sort-select, .stock-toggle, .refresh-btn {
       border: 1px solid var(--line);
       background: var(--surface);
       color: var(--ink);
-      padding: 7px 11px;
+      padding: 6px 10px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       white-space: nowrap;
       cursor: pointer;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
     }
-    .stock-toggle.active {
-      background: var(--brand);
-      color: #fff;
-      border-color: var(--brand);
-    }
+    .stock-toggle.active { background: var(--brand); color: #fff; border-color: var(--brand); }
     .refresh-btn.spinning { opacity: 0.65; pointer-events: none; }
 
-    .cache-note {
-      max-width: 960px;
-      margin: 10px auto 0;
-      padding: 0 14px;
-      display: none;
-    }
+    .cache-note { max-width: 960px; margin: 10px auto 0; padding: 0 14px; display: none; }
     .cache-note-inner {
-      background: #fef3c7;
-      color: #92400e;
-      border: 1px solid #fcd34d;
-      border-radius: 12px;
-      padding: 8px 12px;
-      font-size: 12px;
-      font-weight: 700;
+      background: #fef3c7; color: #92400e; border: 1px solid #fcd34d;
+      border-radius: 12px; padding: 8px 12px; font-size: 12px; font-weight: 700;
     }
 
     .grid {
-      max-width: 960px;
-      margin: 12px auto 0;
-      padding: 0 14px;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      max-width: 960px; margin: 10px auto 0; padding: 0 14px;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
     }
-    @media (min-width: 720px) {
-      .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-    }
+    @media (min-width: 720px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } }
 
     .card {
-      background: var(--surface);
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
-      display: flex;
-      flex-direction: column;
+      background: var(--surface); border-radius: 18px; overflow: hidden;
+      border: 1px solid var(--line); box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+      display: flex; flex-direction: column;
     }
-    .media {
-      position: relative;
-      aspect-ratio: 1 / 1;
-      background: #f8fafc;
-      overflow: hidden;
-      cursor: pointer;
-    }
+    .media { position: relative; aspect-ratio: 1 / 1; background: #f8fafc; overflow: hidden; cursor: pointer; }
     .media img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .media .placeholder {
-      width: 100%; height: 100%;
-      display: flex; align-items: center; justify-content: center;
+      width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
       color: var(--muted); font-size: 12.5px; font-weight: 600;
     }
     .stock-badge {
@@ -374,12 +288,8 @@
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 36px;
     }
     .price {
-      margin-top: 2px;
-      font-size: 15.5px;
-      font-weight: 800;
-      display: inline-block;
-      transform-origin: left center;
-      animation: pricePulse 2s ease-in-out infinite;
+      margin-top: 2px; font-size: 15.5px; font-weight: 800; display: inline-block;
+      transform-origin: left center; animation: pricePulse 2s ease-in-out infinite;
     }
     .price span { font-size: 11.5px; font-weight: 600; color: var(--muted); }
     .action { margin-top: auto; padding-top: 6px; }
@@ -392,24 +302,17 @@
 
     .floating-bar {
       position: fixed; left: 12px; right: 12px; bottom: 12px;
-      max-width: 936px; margin: 0 auto;
-      background: rgba(15, 23, 42, 0.97); color: #fff;
-      border-radius: 18px; padding: 11px 13px;
-      display: none; flex-direction: column; gap: 9px;
+      max-width: 936px; margin: 0 auto; background: rgba(15, 23, 42, 0.97); color: #fff;
+      border-radius: 18px; padding: 11px 13px; display: none; flex-direction: column; gap: 9px;
       box-shadow: 0 14px 32px rgba(15, 23, 42, 0.35); z-index: 30;
     }
-    .floating-top {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    }
+    .floating-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .floating-meta strong { display: block; font-size: 13.5px; }
     .floating-meta span { font-size: 12px; color: #99f6e4; }
-    .picked-list {
-      display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
-    }
+    .picked-list { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
     .picked-list::-webkit-scrollbar { display: none; }
     .qty-chip {
-      display: inline-flex; align-items: center; gap: 5px;
-      background: rgba(255, 255, 255, 0.12);
+      display: inline-flex; align-items: center; gap: 5px; background: rgba(255, 255, 255, 0.12);
       border-radius: 999px; padding: 4px 8px; font-size: 11.5px; white-space: nowrap;
     }
     .qty-chip button {
@@ -418,9 +321,8 @@
     }
     .floating-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .pill-btn {
-      border: 0; border-radius: 11px; padding: 8px 10px;
-      font-size: 12px; font-weight: 800; cursor: pointer; text-decoration: none;
-      display: inline-flex; align-items: center; color: #fff;
+      border: 0; border-radius: 11px; padding: 8px 10px; font-size: 12px; font-weight: 800;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; color: #fff;
     }
     .pill-copy { background: var(--brand); }
     .pill-clear { background: #475569; }
@@ -428,83 +330,47 @@
     .pill-tg { background: #229ed9; }
     .pill-call { background: var(--accent); color: #0f172a; }
 
-    /* Horizontal Detail Modal */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
-      backdrop-filter: blur(4px);
-      display: none; align-items: center; justify-content: center;
-      padding: 16px; z-index: 50;
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
     }
     .modal-backdrop.open { display: flex; }
     .modal-card {
       width: 100%; max-width: 780px;
       background: linear-gradient(135deg, #2b6cb0 0%, #4a7ec4 55%, #6696d6 100%);
-      border-radius: 18px; padding: 18px;
-      display: grid; grid-template-columns: minmax(220px, 1fr) 1.35fr; gap: 18px;
-      box-shadow: 0 24px 60px rgba(2, 6, 23, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #fff;
+      border-radius: 18px; padding: 18px; display: grid; grid-template-columns: minmax(220px, 1fr) 1.35fr; gap: 18px;
+      box-shadow: 0 24px 60px rgba(2, 6, 23, 0.55); border: 1px solid rgba(255, 255, 255, 0.25); color: #fff;
     }
-    @media (max-width: 680px) {
-      .modal-card { grid-template-columns: 1fr; max-width: 440px; padding: 14px; gap: 14px; }
-    }
+    @media (max-width: 680px) { .modal-card { grid-template-columns: 1fr; max-width: 440px; padding: 14px; gap: 14px; } }
     .modal-img-wrap {
-      position: relative;
-      background: rgba(255, 255, 255, 0.14);
-      border-radius: 12px;
-      overflow: hidden;
-      aspect-ratio: 4 / 3;
-      display: flex; align-items: center; justify-content: center;
+      position: relative; background: rgba(255, 255, 255, 0.14); border-radius: 12px;
+      overflow: hidden; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center;
     }
     .modal-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .modal-nav {
-      position: absolute; bottom: 10px; left: 10px; right: 10px;
-      display: flex; justify-content: space-between; pointer-events: none;
-    }
+    .modal-nav { position: absolute; bottom: 10px; left: 10px; right: 10px; display: flex; justify-content: space-between; pointer-events: none; }
     .modal-nav button {
-      pointer-events: auto;
-      border: 0; width: 34px; height: 34px; border-radius: 999px;
+      pointer-events: auto; border: 0; width: 34px; height: 34px; border-radius: 999px;
       background: rgba(15, 23, 42, 0.65); color: #fff; font-size: 16px; font-weight: 800; cursor: pointer;
     }
-    .modal-body {
-      display: flex; flex-direction: column; gap: 12px; position: relative;
-      padding-top: 2px;
-    }
-    .modal-head {
-      display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
-    }
+    .modal-body { display: flex; flex-direction: column; gap: 12px; position: relative; padding-top: 2px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .modal-title { margin: 0; font-size: 20px; font-weight: 800; color: #fff; }
     .modal-close {
       border: 0; width: 32px; height: 32px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.18); color: #fff; font-size: 18px;
-      cursor: pointer; flex-shrink: 0; line-height: 1;
+      background: rgba(255, 255, 255, 0.18); color: #fff; font-size: 18px; cursor: pointer; flex-shrink: 0; line-height: 1;
     }
     .modal-badges { display: flex; flex-wrap: wrap; gap: 8px; }
     .modal-pill {
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #fff; font-size: 13px; font-weight: 700;
-      padding: 5px 12px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff; font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: 999px;
     }
     .modal-desc {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 12px; padding: 12px 14px;
-      font-size: 13.5px; line-height: 1.6; color: #f8fafc;
-      min-height: 76px;
-      white-space: pre-line;
+      background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px; padding: 12px 14px; font-size: 13.5px; line-height: 1.6; color: #f8fafc;
+      min-height: 76px; white-space: pre-line;
     }
-    .modal-specs-label {
-      display: block;
-      font-size: 11.5px;
-      font-weight: 800;
-      letter-spacing: 0.3px;
-      color: #bae6fd;
-      margin-bottom: 4px;
-    }
-    .modal-actions {
-      margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
-    }
+    .modal-specs-label { display: block; font-size: 11.5px; font-weight: 800; letter-spacing: 0.3px; color: #bae6fd; margin-bottom: 4px; }
+    .modal-actions { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .modal-add-btn {
       border: 0; border-radius: 10px; padding: 11px 14px;
       background: #6ee7b7; color: #064e3b; font-size: 14px; font-weight: 800; cursor: pointer;
@@ -524,28 +390,24 @@
       z-index: 60; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
     .empty { grid-column: 1 / -1; text-align: center; padding: 40px 16px; color: var(--muted); font-size: 14px; }
   </style>
 </head>
 <body>
-  <div class="sticky-stack">
-    <header class="topbar" id="shopHeader">
-      <div class="topbar-inner">
-        <div class="brand-row">
-          <div class="brand-box">
-            <div class="brand-emblem">LM</div>
-            <div>
-              <h1 class="brand-title"><span class="live-dot"></span>LWIN MOBILE</h1>
-              <p class="brand-sub">နေပြည်တော် လယ်ဝေးမြို့နယ် သဲကောကြီး</p>
-            </div>
-          </div>
-          <a class="call-pill" id="callTop" href="tel:09958400148">09-958400148</a>
+  <header class="topbar" id="shopHeader">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <div style="min-width:0;">
+          <h1 class="brand-title"><span class="live-dot"></span>LWIN MOBILE</h1>
+          <p class="brand-sub">နေပြည်တော် လယ်ဝေးမြို့နယ် သဲကောကြီး</p>
         </div>
-        <div class="social-row" id="socialRow"></div>
+        <a class="call-pill" id="callTop" href="tel:09958400148">09-958400148</a>
       </div>
-    </header>
+      <div class="social-row" id="socialRow"></div>
+    </div>
+  </header>
 
+  <div class="sticky-controls">
     <div class="search-wrap">
       <div class="search-box">
         <input id="searchInput" type="search" placeholder="ပစ္စည်းအမည် ရှာဖွေရန်..." />
@@ -674,9 +536,7 @@
         picked.clear();
         arr.forEach(([id, qty]) => {
           const item = products.find(p => String(p.id) === String(id));
-          if (item && item.inStock && Number(qty) > 0) {
-            picked.set(item.id, { item, qty: Number(qty) });
-          }
+          if (item && item.inStock && Number(qty) > 0) picked.set(item.id, { item, qty: Number(qty) });
         });
       } catch (_) {}
     }
@@ -706,9 +566,7 @@
       return s;
     }
 
-    function formatNum(n) {
-      return Number(n || 0).toLocaleString("en-US");
-    }
+    function formatNum(n) { return Number(n || 0).toLocaleString("en-US"); }
 
     function renderShop(shop) {
       if (!shop) return;
@@ -721,12 +579,9 @@
       document.getElementById("shopHeader").innerHTML = `
         <div class="topbar-inner">
           <div class="brand-row">
-            <div class="brand-box">
-              <div class="brand-emblem">LM</div>
-              <div>
-                <h1 class="brand-title"><span class="live-dot"></span>${name}</h1>
-                <p class="brand-sub">${shopAddress}</p>
-              </div>
+            <div style="min-width:0;">
+              <h1 class="brand-title"><span class="live-dot"></span>${name}</h1>
+              <p class="brand-sub">${shopAddress}</p>
             </div>
             <a class="call-pill" href="${telHref}">${shopPhone}</a>
           </div>
@@ -772,7 +627,6 @@
         return matchQ && matchC && matchS;
       });
       visibleList = getSortedList(filtered);
-
       document.getElementById("countTag").textContent = `${visibleList.length} ခု`;
 
       if (!visibleList.length) {
@@ -812,27 +666,14 @@
 
     function renderFloatingBar() {
       const bar = document.getElementById("floatingBar");
-      if (!picked.size) {
-        bar.style.display = "none";
-        return;
-      }
-      let totalQty = 0;
-      let sum = 0;
+      if (!picked.size) { bar.style.display = "none"; return; }
+      let totalQty = 0, sum = 0;
       const chips = [];
-
       picked.forEach(({ item, qty }, id) => {
         totalQty += qty;
         sum += Number(item.price || 0) * qty;
-        chips.push(`
-          <span class="qty-chip">
-            <span>${item.name}</span>
-            <button type="button" onclick="changeQty('${id}', -1)">−</button>
-            <strong>${qty}</strong>
-            <button type="button" onclick="changeQty('${id}', 1)">+</button>
-          </span>
-        `);
+        chips.push(`<span class="qty-chip"><span>${item.name}</span><button type="button" onclick="changeQty('${id}', -1)">−</button><strong>${qty}</strong><button type="button" onclick="changeQty('${id}', 1)">+</button></span>`);
       });
-
       document.getElementById("pickedTitle").textContent = `ရွေးထားသော ပစ္စည်း ${picked.size} မျိုး (${totalQty} ခု)`;
       document.getElementById("pickedTotal").textContent = `ခန့်မှန်း ${formatNum(sum)} ကျပ်`;
       document.getElementById("pickedList").innerHTML = chips.join("");
@@ -844,10 +685,7 @@
       if (!item || !item.inStock) return;
       if (picked.has(id)) picked.delete(id);
       else picked.set(id, { item, qty: 1 });
-      savePicked();
-      renderGrid();
-      renderFloatingBar();
-      syncModalButton();
+      savePicked(); renderGrid(); renderFloatingBar(); syncModalButton();
     };
 
     window.changeQty = function(id, delta) {
@@ -856,10 +694,7 @@
       const next = entry.qty + delta;
       if (next <= 0) picked.delete(id);
       else entry.qty = next;
-      savePicked();
-      renderGrid();
-      renderFloatingBar();
-      syncModalButton();
+      savePicked(); renderGrid(); renderFloatingBar(); syncModalButton();
     };
 
     function syncModalButton() {
@@ -870,22 +705,11 @@
       const entry = picked.get(item.id);
       btn.disabled = !item.inStock;
       btn.className = `modal-add-btn ${entry ? "picked" : ""}`;
-      btn.textContent = !item.inStock
-        ? "လက်ကျန်ကုန်ပြီ"
-        : (entry ? `ရွေးပြီးသား (${entry.qty}) ✓` : "+ စုံစမ်းရန် ထည့်မည်");
+      btn.textContent = !item.inStock ? "လက်ကျန်ကုန်ပြီ" : (entry ? `ရွေးပြီးသား (${entry.qty}) ✓` : "+ စုံစမ်းရန် ထည့်မည်");
     }
 
     function getSheetSpecs(item) {
-      const raw =
-        item.specs ??
-        item.Specs ??
-        item.spec ??
-        item.h ??
-        item.H ??
-        item.description ??
-        item.details ??
-        item.note ??
-        "";
+      const raw = item.specs ?? item.Specs ?? item.spec ?? item.h ?? item.H ?? item.description ?? item.details ?? item.note ?? "";
       return String(raw || "").trim();
     }
 
@@ -895,9 +719,7 @@
       modalProductId = item.id;
       const imgSrc = toDirectDriveImage(item.imageUrl);
       const stockQty = item.stock ?? item.qty ?? item.quantity;
-      const stockText = stockQty !== undefined && stockQty !== null && stockQty !== ""
-        ? `လက်ကျန်: ${stockQty}`
-        : (item.stockLabel || (item.inStock ? "လက်ကျန်ရှိ" : "ကုန်ပြီ"));
+      const stockText = stockQty !== undefined && stockQty !== null && stockQty !== "" ? `လက်ကျန်: ${stockQty}` : (item.stockLabel || (item.inStock ? "လက်ကျန်ရှိ" : "ကုန်ပြီ"));
       const specsText = getSheetSpecs(item) || "Specs အချက်အလက် မထည့်ရသေးပါ။";
 
       document.getElementById("modalImg").src = imgSrc || "";
@@ -913,52 +735,30 @@
       if (!modalProductId || !visibleList.length) return;
       const idx = visibleList.findIndex(p => String(p.id) === String(modalProductId));
       if (idx === -1) return;
-      const nextIdx = (idx + delta + visibleList.length) % visibleList.length;
-      window.openModal(visibleList[nextIdx].id);
+      window.openModal(visibleList[(idx + delta + visibleList.length) % visibleList.length].id);
     }
 
-    function closeModal() {
-      document.getElementById("imgModal").classList.remove("open");
-      modalProductId = null;
-    }
+    function closeModal() { document.getElementById("imgModal").classList.remove("open"); modalProductId = null; }
 
     document.getElementById("modalPrev").addEventListener("click", (e) => { e.stopPropagation(); stepModal(-1); });
     document.getElementById("modalNext").addEventListener("click", (e) => { e.stopPropagation(); stepModal(1); });
     document.getElementById("modalClose").addEventListener("click", closeModal);
     document.getElementById("modalDismissBtn").addEventListener("click", closeModal);
-    document.getElementById("imgModal").addEventListener("click", (e) => {
-      if (e.target.id === "imgModal") closeModal();
-    });
+    document.getElementById("imgModal").addEventListener("click", (e) => { if (e.target.id === "imgModal") closeModal(); });
     document.addEventListener("keydown", (e) => {
       if (!document.getElementById("imgModal").classList.contains("open")) return;
       if (e.key === "Escape") closeModal();
       else if (e.key === "ArrowLeft") stepModal(-1);
       else if (e.key === "ArrowRight") stepModal(1);
     });
-    document.getElementById("modalPickBtn").addEventListener("click", () => {
-      if (modalProductId) window.togglePick(modalProductId);
-    });
+    document.getElementById("modalPickBtn").addEventListener("click", () => { if (modalProductId) window.togglePick(modalProductId); });
 
     document.getElementById("clearBtn").addEventListener("click", () => {
-      picked.clear();
-      savePicked();
-      renderGrid();
-      renderFloatingBar();
-      syncModalButton();
+      picked.clear(); savePicked(); renderGrid(); renderFloatingBar(); syncModalButton();
       showToast("ရွေးထားသော ပစ္စည်းများ ရှင်းလိုက်ပါပြီ");
     });
-
-    document.getElementById("sortSelect").addEventListener("change", (e) => {
-      sortMode = e.target.value;
-      renderGrid();
-    });
-
-    document.getElementById("stockToggleBtn").addEventListener("click", (e) => {
-      onlyInStock = !onlyInStock;
-      e.currentTarget.classList.toggle("active", onlyInStock);
-      renderGrid();
-    });
-
+    document.getElementById("sortSelect").addEventListener("change", (e) => { sortMode = e.target.value; renderGrid(); });
+    document.getElementById("stockToggleBtn").addEventListener("click", (e) => { onlyInStock = !onlyInStock; e.currentTarget.classList.toggle("active", onlyInStock); renderGrid(); });
     document.getElementById("searchInput").addEventListener("input", renderGrid);
 
     document.getElementById("copyBtn").addEventListener("click", async () => {
@@ -969,28 +769,18 @@
         return `• ${item.name} × ${qty} (${formatNum(sub)} ကျပ်)`;
       });
       const text =
-        `Lwin Mobile မှ ပစ္စည်းစုံစမ်းလိုပါသည်:\n` +
-        `${lines.join("\n")}\n` +
-        `ခန့်မှန်းစုစုပေါင်း: ${formatNum(sum)} ကျပ်\n` +
-        `ဆိုင်လိပ်စာ: ${shopAddress}\n` +
-        `ဆက်သွယ်ရန်: ${shopPhone}\n` +
-        `Catalog: ${CATALOG_URL}`;
-      try {
-        await navigator.clipboard.writeText(text);
-        showToast("စာသားကူးပြီးပါပြီ — Viber / Telegram မှာ Paste ပို့နိုင်ပါတယ်");
-      } catch (_) {
-        prompt("ဒီစာသားကို ကူးပို့ပါ:", text);
-      }
+        `Lwin Mobile မှ ပစ္စည်းစုံစမ်းလိုပါသည်:\n${lines.join("\n")}\n` +
+        `ခန့်မှန်းစုစုပေါင်း: ${formatNum(sum)} ကျပ်\nဆိုင်လိပ်စာ: ${shopAddress}\n` +
+        `ဆက်သွယ်ရန်: ${shopPhone}\nCatalog: ${CATALOG_URL}`;
+      try { await navigator.clipboard.writeText(text); showToast("စာသားကူးပြီးပါပြီ — Viber / Telegram မှာ Paste ပို့နိုင်ပါတယ်"); }
+      catch (_) { prompt("ဒီစာသားကို ကူးပို့ပါ:", text); }
     });
 
     function applyCatalogData(data) {
       if (!data) return;
       renderShop(data.shop);
       products = Array.isArray(data.products) ? data.products : [];
-      restorePicked();
-      renderChips();
-      renderGrid();
-      renderFloatingBar();
+      restorePicked(); renderChips(); renderGrid(); renderFloatingBar();
     }
 
     async function fetchLiveCatalog(showSpin = false) {
@@ -1002,26 +792,20 @@
         const data = await res.json();
         applyCatalogData(data);
         document.getElementById("cacheNote").style.display = "none";
-        try {
-          localStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), data }));
-        } catch (_) {}
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), data })); } catch (_) {}
         if (showSpin) showToast("Live catalog အသစ်ပြန်ဆွဲပြီးပါပြီ");
       } catch (err) {
         const hasCached = Boolean(localStorage.getItem(CACHE_KEY));
-        if (!hasCached && !products.length) {
-          document.getElementById("grid").innerHTML = `<div class="empty">ဒေတာ ဆွဲယူ၍မရပါ။ URL နှင့် Deploy access ကို စစ်ဆေးပါ။</div>`;
-        } else {
+        if (!hasCached && !products.length) document.getElementById("grid").innerHTML = `<div class="empty">ဒေတာ ဆွဲယူ၍မရပါ။ URL နှင့် Deploy access ကို စစ်ဆေးပါ။</div>`;
+        else {
           document.getElementById("cacheNoteText").textContent = "Offline / Cache mode — နောက်ဆုံးသိမ်းထားသော စာရင်းကို ပြသနေပါသည်။";
           document.getElementById("cacheNote").style.display = "block";
         }
         if (showSpin) showToast("Live data ပြန်ဆွဲ၍ မရပါ");
-      } finally {
-        if (showSpin) btn.classList.remove("spinning");
-      }
+      } finally { if (showSpin) btn.classList.remove("spinning"); }
     }
 
     document.getElementById("refreshBtn").addEventListener("click", () => fetchLiveCatalog(true));
-
     renderSocial();
 
     (async function init() {
@@ -1038,7 +822,6 @@
           }
         }
       } catch (_) {}
-
       await fetchLiveCatalog(false);
     })();
   </script>
