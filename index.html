@@ -30,17 +30,24 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    .sticky-stack {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg);
+      padding-bottom: 8px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    }
+
     .topbar {
       background: linear-gradient(120deg, #0f172a 0%, #134e4a 45%, #0f766e 75%, #0f172a 100%);
       background-size: 240% 240%;
       animation: headerFlow 9s ease-in-out infinite;
       color: #fff;
-      padding: 18px 16px 24px;
-      position: sticky;
-      top: 0;
-      z-index: 20;
+      padding: 16px 16px 24px;
       box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
       overflow: hidden;
+      position: relative;
     }
     .topbar::after {
       content: "";
@@ -153,7 +160,7 @@
 
     .search-wrap {
       max-width: 960px;
-      margin: -14px auto 0;
+      margin: -16px auto 0;
       padding: 0 14px;
       position: relative;
       z-index: 25;
@@ -161,11 +168,11 @@
     .search-box {
       background: var(--surface);
       border-radius: 16px;
-      padding: 6px 12px;
+      padding: 5px 12px;
       display: flex;
       align-items: center;
       gap: 8px;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.1);
       border: 1px solid var(--line);
     }
     .search-box input {
@@ -173,7 +180,7 @@
       border: 0;
       outline: 0;
       font-size: 15px;
-      padding: 8px 4px;
+      padding: 7px 4px;
       background: transparent;
       color: var(--ink);
     }
@@ -189,7 +196,7 @@
 
     .filter-row {
       max-width: 960px;
-      margin: 12px auto 0;
+      margin: 10px auto 0;
       padding: 0 14px;
       display: flex;
       align-items: center;
@@ -207,9 +214,9 @@
       border: 0;
       background: var(--surface);
       color: var(--muted);
-      padding: 8px 14px;
+      padding: 7px 13px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       white-space: nowrap;
       cursor: pointer;
@@ -223,7 +230,7 @@
       border: 1px solid var(--line);
       background: var(--surface);
       color: var(--ink);
-      padding: 8px 12px;
+      padding: 7px 12px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 800;
@@ -447,31 +454,33 @@
   </style>
 </head>
 <body>
-  <header class="topbar" id="shopHeader">
-    <div class="topbar-inner">
-      <div class="brand-row">
-        <div>
-          <h1 class="brand-title"><span class="live-dot"></span>LWIN MOBILE</h1>
-          <p class="brand-sub">နေပြည်တော် လယ်ဝေးမြို့နယ် သဲကောကြီး</p>
+  <div class="sticky-stack">
+    <header class="topbar" id="shopHeader">
+      <div class="topbar-inner">
+        <div class="brand-row">
+          <div>
+            <h1 class="brand-title"><span class="live-dot"></span>LWIN MOBILE</h1>
+            <p class="brand-sub">နေပြည်တော် လယ်ဝေးမြို့နယ် သဲကောကြီး</p>
+          </div>
+          <a class="call-pill" id="callTop" href="tel:09958400148">09-958400148</a>
         </div>
-        <a class="call-pill" id="callTop" href="tel:09958400148">09-958400148</a>
+        <div class="social-row" id="socialRow"></div>
       </div>
-      <div class="social-row" id="socialRow"></div>
-    </div>
-  </header>
+    </header>
 
-  <div class="search-wrap">
-    <div class="search-box">
-      <input id="searchInput" type="search" placeholder="ပစ္စည်းအမည် ရှာဖွေရန်..." />
-      <span class="count-tag" id="countTag">0 ခု</span>
+    <div class="search-wrap">
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="ပစ္စည်းအမည် ရှာဖွေရန်..." />
+        <span class="count-tag" id="countTag">0 ခု</span>
+      </div>
     </div>
-  </div>
 
-  <div class="filter-row">
-    <nav class="chips" id="chipsBar" aria-label="Categories">
-      <button class="chip active" data-cat="">အားလုံး</button>
-    </nav>
-    <button class="stock-toggle" id="stockToggleBtn" type="button">လက်ကျန်ရှိသာ</button>
+    <div class="filter-row">
+      <nav class="chips" id="chipsBar" aria-label="Categories">
+        <button class="chip active" data-cat="">အားလုံး</button>
+      </nav>
+      <button class="stock-toggle" id="stockToggleBtn" type="button">လက်ကျန်ရှိသာ</button>
+    </div>
   </div>
 
   <div class="cache-note" id="cacheNote">
