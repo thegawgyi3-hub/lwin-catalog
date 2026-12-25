@@ -109,28 +109,41 @@
     .social-row {
       margin-top: 8px;
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      align-items: center;
       gap: 6px;
+      width: 100%;
     }
     .social-btn {
+      flex: 1 1 0;
+      min-width: 0;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      justify-content: center;
+      gap: 4px;
       text-decoration: none;
       font-size: 11px;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 6px 6px;
       border-radius: 999px;
       color: #fff;
       border: 1px solid rgba(255, 255, 255, 0.18);
       background: rgba(15, 23, 42, 0.45);
       transition: transform 0.15s ease;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .social-btn:active { transform: scale(0.95); }
     .social-btn.viber { background: rgba(115, 96, 242, 0.9); }
     .social-btn.tiktok { background: rgba(17, 24, 39, 0.9); }
     .social-btn.telegram { background: rgba(34, 158, 217, 0.9); }
+    @media (max-width: 390px) {
+      .social-btn {
+        font-size: 10px;
+        padding: 5px 4px;
+      }
+    }
 
     .sticky-controls {
       position: sticky;
