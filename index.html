@@ -83,19 +83,41 @@
     }
     .social-btn {
       flex: 1 1 0; min-width: 0;
-      display: inline-flex; align-items: center; justify-content: center;
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
       text-decoration: none; font-size: 11px; font-weight: 800;
-      padding: 7px 6px; border-radius: 11px; color: #fff;
+      padding: 7px 7px; border-radius: 11px; color: #fff;
       border: 1px solid rgba(255, 255, 255, 0.14);
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      white-space: nowrap; overflow: hidden;
       transition: transform 0.15s ease, filter 0.15s ease;
     }
     .social-btn:active { transform: scale(0.96); }
     .social-btn.viber { background: linear-gradient(135deg, #6d5dfc, #8b5cf6); }
     .social-btn.tiktok { background: linear-gradient(135deg, #1e293b, #0f172a); }
     .social-btn.telegram { background: linear-gradient(135deg, #0284c7, #38bdf8); }
+    .social-net { flex-shrink: 0; }
+    .social-marquee {
+      position: relative;
+      flex: 1 1 0;
+      min-width: 0;
+      overflow: hidden;
+      height: 16px;
+      display: flex;
+      align-items: center;
+    }
+    .social-marquee-track {
+      display: inline-block;
+      white-space: nowrap;
+      will-change: transform;
+      animation: socialSlideLR 5.2s linear infinite;
+    }
+    .social-btn:hover .social-marquee-track { animation-play-state: paused; }
+    @keyframes socialSlideLR {
+      0% { transform: translateX(-110%); }
+      100% { transform: translateX(135%); }
+    }
     @media (max-width: 390px) {
-      .social-btn { font-size: 10px; padding: 6px 4px; }
+      .social-btn { font-size: 10px; padding: 6px 5px; }
+      .social-marquee { height: 14px; }
     }
 
     .sticky-controls {
@@ -452,12 +474,21 @@
       } catch (_) {}
     }
 
+    function buildSocialBtn(cls, href, label, extraAttr) {
+      return (
+        `<a class="social-btn ${cls}" href="${escapeHtml(href)}"${extraAttr}>` +
+          `<span class="social-net">${escapeHtml(label)}</span>` +
+          `<span class="social-marquee"><span class="social-marquee-track">မှာ ဆက်သွယ်ရန်</span></span>` +
+        `</a>`
+      );
+    }
+
     function renderSocial() {
       const row = document.getElementById("socialRow");
       const items = [
-        SOCIAL_LINKS.viber ? `<a class="social-btn viber" href="${escapeHtml(SOCIAL_LINKS.viber)}">Viber မှ ဆက်သွယ်ရန်</a>` : "",
-        SOCIAL_LINKS.tiktok ? `<a class="social-btn tiktok" href="${escapeHtml(SOCIAL_LINKS.tiktok)}" target="_blank" rel="noopener">TikTok မှ ဆက်သွယ်ရန်</a>` : "",
-        SOCIAL_LINKS.telegram ? `<a class="social-btn telegram" href="${escapeHtml(SOCIAL_LINKS.telegram)}" target="_blank" rel="noopener">Telegram မှ ဆက်သွယ်ရန်</a>` : ""
+        SOCIAL_LINKS.viber ? buildSocialBtn("viber", SOCIAL_LINKS.viber, "Viber", "") : "",
+        SOCIAL_LINKS.tiktok ? buildSocialBtn("tiktok", SOCIAL_LINKS.tiktok, "TikTok", ' target="_blank" rel="noopener"') : "",
+        SOCIAL_LINKS.telegram ? buildSocialBtn("telegram", SOCIAL_LINKS.telegram, "Telegram", ' target="_blank" rel="noopener"') : ""
       ].filter(Boolean).join("");
       row.innerHTML = items;
 
