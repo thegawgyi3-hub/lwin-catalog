@@ -6,326 +6,212 @@
   <title>Lwin Mobile - Storefront Catalog</title>
   <style>
     :root {
-      --bg: #eef2f6;
-      --surface: #ffffff;
-      --ink: #0f172a;
-      --muted: #64748b;
-      --brand: #0d9488;
-      --brand-dark: #0f766e;
-      --accent: #f59e0b;
-      --line: rgba(15, 23, 42, 0.08);
-      --ok-bg: #dcfce7;
-      --ok-fg: #166534;
-      --out-bg: #fee2e2;
-      --out-fg: #991b1b;
+      --bg: #0b1318;
+      --bg-soft: #111c24;
+      --surface: #15222b;
+      --surface-2: #1c2c38;
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+      --brand: #14b8a6;
+      --brand-strong: #0d9488;
+      --accent: #fbbf24;
+      --line: rgba(148, 163, 184, 0.16);
+      --ok-bg: rgba(20, 184, 166, 0.18);
+      --ok-fg: #5eead4;
+      --out-bg: rgba(244, 63, 94, 0.18);
+      --out-fg: #fda4af;
     }
 
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      background: radial-gradient(circle at 15% 0%, #132c33 0%, var(--bg) 55%);
       color: var(--ink);
-      padding-bottom: 120px;
+      padding-bottom: 126px;
       -webkit-tap-highlight-color: transparent;
+      min-height: 100vh;
     }
 
     .topbar {
-      background: linear-gradient(120deg, #0f172a 0%, #134e4a 45%, #0f766e 75%, #0f172a 100%);
-      background-size: 240% 240%;
-      animation: headerFlow 9s ease-in-out infinite;
-      color: #fff;
-      padding: 12px 14px 20px;
-      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.16);
-      overflow: hidden;
-      position: relative;
-      border-bottom: 1px solid rgba(94, 234, 212, 0.25);
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(13, 148, 136, 0.35) 60%, rgba(15, 23, 42, 0.98));
+      border-bottom: 1px solid var(--line);
+      padding: 14px 14px 24px;
+      backdrop-filter: blur(12px);
     }
-    .topbar::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 85% 20%, rgba(45, 212, 191, 0.2), transparent 45%);
-      pointer-events: none;
-    }
-    .topbar-inner { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; }
+    .topbar-inner { max-width: 980px; margin: 0 auto; }
     .brand-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
     }
-    .brand-title {
-      margin: 0;
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: linear-gradient(90deg, #ffffff 0%, #99f6e4 50%, #ffffff 100%);
-      background-size: 200% auto;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      animation: textShine 5.5s linear infinite;
-    }
-    .live-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: #2dd4bf;
-      box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.75);
-      animation: pulseDot 2s infinite;
+    .brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(135deg, #2dd4bf, #0284c7);
+      display: grid; place-items: center;
+      font-weight: 900; font-size: 14px; color: #062024;
+      box-shadow: 0 8px 20px rgba(20, 184, 166, 0.3);
       flex-shrink: 0;
     }
+    .brand-title {
+      margin: 0; font-size: 18px; font-weight: 850; letter-spacing: 0.3px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
     .brand-sub {
-      margin: 2px 0 0;
-      font-size: 11.5px;
-      color: rgba(255, 255, 255, 0.84);
-      line-height: 1.35;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      margin: 2px 0 0; font-size: 11.5px; color: var(--muted);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .call-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-      text-decoration: none;
-      padding: 6px 10px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
-      white-space: nowrap;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      backdrop-filter: blur(6px);
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(20, 184, 166, 0.16);
+      color: #99f6e4; text-decoration: none;
+      padding: 7px 12px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 800; white-space: nowrap;
+      border: 1px solid rgba(94, 234, 212, 0.35);
       flex-shrink: 0;
     }
 
     .social-row {
-      margin-top: 8px;
+      margin-top: 11px;
       display: flex;
       flex-wrap: nowrap;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       width: 100%;
     }
     .social-btn {
-      flex: 1 1 0;
-      min-width: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      text-decoration: none;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 6px 6px;
-      border-radius: 999px;
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(15, 23, 42, 0.45);
-      transition: transform 0.15s ease;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      flex: 1 1 0; min-width: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      text-decoration: none; font-size: 11px; font-weight: 800;
+      padding: 7px 6px; border-radius: 11px; color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      transition: transform 0.15s ease, filter 0.15s ease;
     }
-    .social-btn:active { transform: scale(0.95); }
-    .social-btn.viber { background: rgba(115, 96, 242, 0.9); }
-    .social-btn.tiktok { background: rgba(17, 24, 39, 0.9); }
-    .social-btn.telegram { background: rgba(34, 158, 217, 0.9); }
+    .social-btn:active { transform: scale(0.96); }
+    .social-btn.viber { background: linear-gradient(135deg, #6d5dfc, #8b5cf6); }
+    .social-btn.tiktok { background: linear-gradient(135deg, #1e293b, #0f172a); }
+    .social-btn.telegram { background: linear-gradient(135deg, #0284c7, #38bdf8); }
     @media (max-width: 390px) {
-      .social-btn {
-        font-size: 10px;
-        padding: 5px 4px;
-      }
+      .social-btn { font-size: 10px; padding: 6px 4px; }
     }
 
     .sticky-controls {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: var(--bg);
-      padding-bottom: 6px;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(11, 19, 24, 0.9);
+      backdrop-filter: blur(12px);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
     }
-
-    @keyframes headerFlow {
-      0%, 100% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-    }
-    @keyframes textShine {
-      0% { background-position: 0% center; }
-      100% { background-position: 200% center; }
-    }
-    @keyframes pulseDot {
-      0% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.75); }
-      70% { box-shadow: 0 0 0 9px rgba(45, 212, 191, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0); }
-    }
-    @keyframes pricePulse {
-      0%, 100% {
-        color: #0f766e;
-        opacity: 0.35;
-        transform: scale(0.985);
-        text-shadow: 0 0 0 rgba(13, 148, 136, 0);
-      }
-      50% {
-        color: #0d9488;
-        opacity: 1;
-        transform: scale(1.02);
-        text-shadow: 0 0 14px rgba(20, 184, 166, 0.65);
-      }
-    }
-
-    .search-wrap {
-      max-width: 960px;
-      margin: -13px auto 0;
-      padding: 0 14px;
-      position: relative;
-      z-index: 25;
-    }
+    .search-wrap { max-width: 980px; margin: -14px auto 0; padding: 0 14px; }
     .search-box {
-      background: var(--surface);
-      border-radius: 14px;
-      padding: 4px 11px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.09);
-      border: 1px solid var(--line);
+      background: var(--surface); border-radius: 16px; padding: 5px 12px;
+      display: flex; align-items: center; gap: 8px;
+      border: 1px solid rgba(94, 234, 212, 0.25);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
     }
     .search-box input {
-      width: 100%;
-      border: 0;
-      outline: 0;
-      font-size: 14.5px;
-      padding: 6px 4px;
-      background: transparent;
-      color: var(--ink);
+      width: 100%; border: 0; outline: 0; font-size: 14.5px;
+      padding: 7px 4px; background: transparent; color: var(--ink);
     }
     .count-tag {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--brand-dark);
-      background: #f0fdfa;
-      padding: 4px 9px;
-      border-radius: 999px;
-      white-space: nowrap;
+      font-size: 11.5px; font-weight: 800; color: #5eead4;
+      background: rgba(20, 184, 166, 0.16); padding: 4px 10px;
+      border-radius: 999px; white-space: nowrap;
     }
 
     .filter-row {
-      max-width: 960px;
-      margin: 8px auto 0;
-      padding: 0 14px;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
+      max-width: 980px; margin: 9px auto 0; padding: 0 14px;
+      display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
     }
-    .chips {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      flex: 1 1 200px;
-    }
+    .chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; flex: 1 1 200px; }
     .chips::-webkit-scrollbar { display: none; }
     .chip {
-      border: 0;
-      background: var(--surface);
-      color: var(--muted);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-      cursor: pointer;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+      border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      white-space: nowrap; cursor: pointer;
     }
-    .chip.active { background: var(--ink); color: #fff; }
+    .chip.active { background: var(--brand); color: #052022; border-color: transparent; font-weight: 850; }
     .tool-controls { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
     .sort-select, .stock-toggle, .refresh-btn {
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--ink);
-      padding: 6px 10px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 800;
-      white-space: nowrap;
-      cursor: pointer;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      padding: 6px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
+      white-space: nowrap; cursor: pointer;
     }
-    .stock-toggle.active { background: var(--brand); color: #fff; border-color: var(--brand); }
-    .refresh-btn.spinning { opacity: 0.65; pointer-events: none; }
+    .stock-toggle.active { background: var(--brand-strong); color: #fff; border-color: var(--brand); }
+    .refresh-btn.spinning { opacity: 0.6; pointer-events: none; }
 
-    .cache-note { max-width: 960px; margin: 10px auto 0; padding: 0 14px; display: none; }
+    .cache-note { max-width: 980px; margin: 10px auto 0; padding: 0 14px; display: none; }
     .cache-note-inner {
-      background: #fef3c7; color: #92400e; border: 1px solid #fcd34d;
+      background: rgba(251, 191, 36, 0.14); color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.35);
       border-radius: 12px; padding: 8px 12px; font-size: 12px; font-weight: 700;
     }
 
     .grid {
-      max-width: 960px; margin: 10px auto 0; padding: 0 14px;
+      max-width: 980px; margin: 12px auto 0; padding: 0 14px;
       display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
     }
     @media (min-width: 720px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } }
 
     .card {
-      background: var(--surface); border-radius: 18px; overflow: hidden;
-      border: 1px solid var(--line); box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+      background: var(--surface); border-radius: 20px; overflow: hidden;
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
       display: flex; flex-direction: column;
+      transition: transform 0.18s ease, border-color 0.18s ease;
     }
-    .media { position: relative; aspect-ratio: 1 / 1; background: #f8fafc; overflow: hidden; cursor: pointer; }
+    .card:hover { transform: translateY(-2px); border-color: rgba(94, 234, 212, 0.35); }
+    .media { position: relative; aspect-ratio: 1 / 1; background: var(--surface-2); overflow: hidden; cursor: pointer; }
     .media img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .media .placeholder {
       width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
       color: var(--muted); font-size: 12.5px; font-weight: 600;
     }
     .stock-badge {
-      position: absolute; top: 8px; left: 8px;
-      font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 999px;
+      position: absolute; top: 8px; left: 8px; backdrop-filter: blur(6px);
+      font-size: 10.5px; font-weight: 800; padding: 4px 9px; border-radius: 999px;
     }
-    .stock-badge.ok { background: rgba(220, 252, 231, 0.94); color: var(--ok-fg); }
-    .stock-badge.out { background: rgba(254, 226, 226, 0.94); color: var(--out-fg); }
+    .stock-badge.ok { background: var(--ok-bg); color: var(--ok-fg); border: 1px solid rgba(94, 234, 212, 0.3); }
+    .stock-badge.out { background: var(--out-bg); color: var(--out-fg); border: 1px solid rgba(253, 164, 175, 0.3); }
 
-    .body { padding: 11px 12px 12px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
-    .cat { font-size: 10.5px; font-weight: 700; color: var(--brand-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .body { padding: 11px 12px 13px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+    .cat { font-size: 10.5px; font-weight: 800; color: #5eead4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .name {
-      font-size: 13.5px; font-weight: 700; line-height: 1.35; color: var(--ink);
-      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 36px;
+      font-size: 13px; font-weight: 700; line-height: 1.35; color: var(--ink);
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 35px;
     }
     .price {
-      margin-top: 2px; font-size: 15.5px; font-weight: 800; display: inline-block;
-      transform-origin: left center; animation: pricePulse 2s ease-in-out infinite;
+      margin-top: 3px; font-size: 15px; font-weight: 900; color: #fef08a;
+      background: rgba(251, 191, 36, 0.12); border: 1px solid rgba(251, 191, 36, 0.24);
+      padding: 3px 8px; border-radius: 8px; width: fit-content;
     }
-    .price span { font-size: 11.5px; font-weight: 600; color: var(--muted); }
-    .action { margin-top: auto; padding-top: 6px; }
+    .price span { font-size: 11px; font-weight: 600; color: var(--muted); }
+    .action { margin-top: auto; padding-top: 7px; }
     .btn {
-      width: 100%; border: 0; border-radius: 12px; padding: 9px 10px;
-      font-size: 12.5px; font-weight: 700; cursor: pointer; background: #0f172a; color: #fff;
+      width: 100%; border: 1px solid rgba(94, 234, 212, 0.25); border-radius: 12px; padding: 9px 10px;
+      font-size: 12px; font-weight: 800; cursor: pointer; background: var(--surface-2); color: #f8fafc;
     }
-    .btn.picked { background: var(--brand); }
-    .btn:disabled { background: #e2e8f0; color: #94a3b8; cursor: not-allowed; }
+    .btn.picked { background: var(--brand); color: #052022; border-color: transparent; }
+    .btn:disabled { background: rgba(148, 163, 184, 0.12); color: #64748b; border-color: transparent; cursor: not-allowed; }
 
     .floating-bar {
       position: fixed; left: 12px; right: 12px; bottom: 12px;
-      max-width: 936px; margin: 0 auto; background: rgba(15, 23, 42, 0.97); color: #fff;
-      border-radius: 18px; padding: 11px 13px; display: none; flex-direction: column; gap: 9px;
-      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.35); z-index: 30;
+      max-width: 956px; margin: 0 auto;
+      background: rgba(15, 23, 42, 0.96); backdrop-filter: blur(12px);
+      border: 1px solid rgba(94, 234, 212, 0.35); color: #fff;
+      border-radius: 20px; padding: 11px 13px; display: none; flex-direction: column; gap: 9px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55); z-index: 30;
     }
     .floating-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .floating-meta strong { display: block; font-size: 13.5px; }
-    .floating-meta span { font-size: 12px; color: #99f6e4; }
+    .floating-meta span { font-size: 12px; color: #5eead4; }
     .picked-list { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
     .picked-list::-webkit-scrollbar { display: none; }
     .qty-chip {
-      display: inline-flex; align-items: center; gap: 5px; background: rgba(255, 255, 255, 0.12);
+      display: inline-flex; align-items: center; gap: 5px; background: rgba(255, 255, 255, 0.1);
       border-radius: 999px; padding: 4px 8px; font-size: 11.5px; white-space: nowrap;
     }
     .qty-chip button {
@@ -337,67 +223,67 @@
       border: 0; border-radius: 11px; padding: 8px 10px; font-size: 12px; font-weight: 800;
       cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; color: #fff;
     }
-    .pill-copy { background: var(--brand); }
-    .pill-clear { background: #475569; }
+    .pill-copy { background: var(--brand); color: #052022; }
+    .pill-clear { background: #334155; }
     .pill-viber { background: #7360f2; }
-    .pill-tg { background: #229ed9; }
+    .pill-tg { background: #0284c7; }
     .pill-call { background: var(--accent); color: #0f172a; }
 
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(4px);
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78); backdrop-filter: blur(6px);
       display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
     }
     .modal-backdrop.open { display: flex; }
     .modal-card {
       width: 100%; max-width: 780px;
-      background: linear-gradient(135deg, #2b6cb0 0%, #4a7ec4 55%, #6696d6 100%);
-      border-radius: 18px; padding: 18px; display: grid; grid-template-columns: minmax(220px, 1fr) 1.35fr; gap: 18px;
-      box-shadow: 0 24px 60px rgba(2, 6, 23, 0.55); border: 1px solid rgba(255, 255, 255, 0.25); color: #fff;
+      background: linear-gradient(155deg, #132833 0%, #1c3a47 100%);
+      border-radius: 20px; padding: 18px; display: grid; grid-template-columns: minmax(220px, 1fr) 1.35fr; gap: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65); border: 1px solid rgba(94, 234, 212, 0.28); color: #fff;
     }
     @media (max-width: 680px) { .modal-card { grid-template-columns: 1fr; max-width: 440px; padding: 14px; gap: 14px; } }
     .modal-img-wrap {
-      position: relative; background: rgba(255, 255, 255, 0.14); border-radius: 12px;
+      position: relative; background: rgba(2, 6, 23, 0.45); border-radius: 14px;
       overflow: hidden; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center;
     }
     .modal-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .modal-nav { position: absolute; bottom: 10px; left: 10px; right: 10px; display: flex; justify-content: space-between; pointer-events: none; }
     .modal-nav button {
       pointer-events: auto; border: 0; width: 34px; height: 34px; border-radius: 999px;
-      background: rgba(15, 23, 42, 0.65); color: #fff; font-size: 16px; font-weight: 800; cursor: pointer;
+      background: rgba(15, 23, 42, 0.72); color: #fff; font-size: 16px; font-weight: 800; cursor: pointer;
     }
-    .modal-body { display: flex; flex-direction: column; gap: 12px; position: relative; padding-top: 2px; }
+    .modal-body { display: flex; flex-direction: column; gap: 12px; }
     .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .modal-title { margin: 0; font-size: 20px; font-weight: 800; color: #fff; }
+    .modal-title { margin: 0; font-size: 19px; font-weight: 850; color: #fff; }
     .modal-close {
       border: 0; width: 32px; height: 32px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.18); color: #fff; font-size: 18px; cursor: pointer; flex-shrink: 0; line-height: 1;
+      background: rgba(255, 255, 255, 0.14); color: #fff; font-size: 18px; cursor: pointer; flex-shrink: 0;
     }
     .modal-badges { display: flex; flex-wrap: wrap; gap: 8px; }
     .modal-pill {
-      background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #fff; font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: 999px;
+      background: rgba(20, 184, 166, 0.18); border: 1px solid rgba(94, 234, 212, 0.3);
+      color: #99f6e4; font-size: 12.5px; font-weight: 700; padding: 5px 12px; border-radius: 999px;
     }
     .modal-desc {
-      background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 12px; padding: 12px 14px; font-size: 13.5px; line-height: 1.6; color: #f8fafc;
+      background: rgba(2, 6, 23, 0.35); border: 1px solid var(--line);
+      border-radius: 12px; padding: 12px 14px; font-size: 13.5px; line-height: 1.6; color: #e2e8f0;
       min-height: 76px; white-space: pre-line;
     }
-    .modal-specs-label { display: block; font-size: 11.5px; font-weight: 800; letter-spacing: 0.3px; color: #bae6fd; margin-bottom: 4px; }
+    .modal-specs-label { display: block; font-size: 11px; font-weight: 800; color: #5eead4; margin-bottom: 4px; }
     .modal-actions { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .modal-add-btn {
-      border: 0; border-radius: 10px; padding: 11px 14px;
-      background: #6ee7b7; color: #064e3b; font-size: 14px; font-weight: 800; cursor: pointer;
+      border: 0; border-radius: 12px; padding: 11px 14px;
+      background: var(--brand); color: #052022; font-size: 13.5px; font-weight: 850; cursor: pointer;
     }
-    .modal-add-btn.picked { background: #2dd4bf; color: #042f2e; }
-    .modal-add-btn:disabled { background: rgba(255, 255, 255, 0.25); color: rgba(255, 255, 255, 0.65); cursor: not-allowed; }
+    .modal-add-btn.picked { background: #5eead4; color: #042f2e; }
+    .modal-add-btn:disabled { background: rgba(148, 163, 184, 0.25); color: rgba(255, 255, 255, 0.55); cursor: not-allowed; }
     .modal-close-btn {
-      border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 10px; padding: 11px 14px;
-      background: rgba(255, 255, 255, 0.16); color: #fff; font-size: 14px; font-weight: 700; cursor: pointer;
+      border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px;
+      background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 13.5px; font-weight: 700; cursor: pointer;
     }
 
     .toast {
-      position: fixed; left: 50%; bottom: 138px; transform: translateX(-50%) translateY(16px);
-      background: #0f172a; color: #fff; border: 1px solid rgba(45, 212, 191, 0.45);
+      position: fixed; left: 50%; bottom: 142px; transform: translateX(-50%) translateY(16px);
+      background: #0f172a; color: #fff; border: 1px solid rgba(94, 234, 212, 0.45);
       padding: 10px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
       opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
       z-index: 60; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis;
@@ -410,9 +296,12 @@
   <header class="topbar" id="shopHeader">
     <div class="topbar-inner">
       <div class="brand-row">
-        <div style="min-width:0;">
-          <h1 class="brand-title"><span class="live-dot"></span>LWIN MOBILE</h1>
-          <p class="brand-sub">နေပြည်တော် လယ်ဝေးမြို့နယ် သဲကောကြီး</p>
+        <div class="brand-left">
+          <div class="brand-mark">LM</div>
+          <div style="min-width:0;">
+            <h1 class="brand-title">LWIN MOBILE</h1>
+            <p class="brand-sub">နေပြည်တော် လယ်ဝေးမြို့နယ် သဲကောကြီး</p>
+          </div>
         </div>
         <a class="call-pill" id="callTop" href="tel:09958400148">09-958400148</a>
       </div>
@@ -525,6 +414,15 @@
     let modalProductId = null;
     const picked = new Map();
 
+    function escapeHtml(val) {
+      return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
@@ -557,9 +455,9 @@
     function renderSocial() {
       const row = document.getElementById("socialRow");
       const items = [
-        SOCIAL_LINKS.viber ? `<a class="social-btn viber" href="${SOCIAL_LINKS.viber}" target="_blank" rel="noopener">Viber မှ ဆက်သွယ်ရန်</a>` : "",
-        SOCIAL_LINKS.tiktok ? `<a class="social-btn tiktok" href="${SOCIAL_LINKS.tiktok}" target="_blank" rel="noopener">TikTok မှ ဆက်သွယ်ရန်</a>` : "",
-        SOCIAL_LINKS.telegram ? `<a class="social-btn telegram" href="${SOCIAL_LINKS.telegram}" target="_blank" rel="noopener">Telegram မှ ဆက်သွယ်ရန်</a>` : ""
+        SOCIAL_LINKS.viber ? `<a class="social-btn viber" href="${escapeHtml(SOCIAL_LINKS.viber)}">Viber မှ ဆက်သွယ်ရန်</a>` : "",
+        SOCIAL_LINKS.tiktok ? `<a class="social-btn tiktok" href="${escapeHtml(SOCIAL_LINKS.tiktok)}" target="_blank" rel="noopener">TikTok မှ ဆက်သွယ်ရန်</a>` : "",
+        SOCIAL_LINKS.telegram ? `<a class="social-btn telegram" href="${escapeHtml(SOCIAL_LINKS.telegram)}" target="_blank" rel="noopener">Telegram မှ ဆက်သွယ်ရန်</a>` : ""
       ].filter(Boolean).join("");
       row.innerHTML = items;
 
@@ -587,16 +485,20 @@
       shopAddress = shop.address || "နေပြည်တော် လယ်ဝေးမြို့နယ် သဲကောကြီး";
       shopPhone = shop.phone || "09-958400148";
       const telHref = "tel:" + shopPhone.replace(/[^0-9+]/g, "");
+      const initials = name.split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase() || "LM";
 
       document.title = `${name} - Catalog`;
       document.getElementById("shopHeader").innerHTML = `
         <div class="topbar-inner">
           <div class="brand-row">
-            <div style="min-width:0;">
-              <h1 class="brand-title"><span class="live-dot"></span>${name}</h1>
-              <p class="brand-sub">${shopAddress}</p>
+            <div class="brand-left">
+              <div class="brand-mark">${escapeHtml(initials)}</div>
+              <div style="min-width:0;">
+                <h1 class="brand-title">${escapeHtml(name)}</h1>
+                <p class="brand-sub">${escapeHtml(shopAddress)}</p>
+              </div>
             </div>
-            <a class="call-pill" href="${telHref}">${shopPhone}</a>
+            <a class="call-pill" href="${escapeHtml(telHref)}">${escapeHtml(shopPhone)}</a>
           </div>
           <div class="social-row" id="socialRow"></div>
         </div>
@@ -610,7 +512,7 @@
       const bar = document.getElementById("chipsBar");
       bar.innerHTML =
         `<button class="chip ${activeCategory === "" ? "active" : ""}" data-cat="">အားလုံး</button>` +
-        cats.map(c => `<button class="chip ${activeCategory === c ? "active" : ""}" data-cat="${c.replace(/"/g, "&quot;")}">${c}</button>`).join("");
+        cats.map(c => `<button class="chip ${activeCategory === c ? "active" : ""}" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`).join("");
 
       bar.querySelectorAll(".chip").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -653,21 +555,22 @@
         const imgSrc = toDirectDriveImage(p.imageUrl);
         const inStock = Boolean(p.inStock);
         const badgeText = p.stockLabel || (inStock ? "လက်ကျန်ရှိ" : "ကုန်ပြီ");
+        const safeId = escapeHtml(p.id);
 
         return `
           <article class="card">
-            <div class="media" onclick="openModal('${p.id}')">
-              <span class="stock-badge ${inStock ? "ok" : "out"}">${badgeText}</span>
+            <div class="media" onclick="openModal('${safeId}')">
+              <span class="stock-badge ${inStock ? "ok" : "out"}">${escapeHtml(badgeText)}</span>
               ${imgSrc
-                ? `<img src="${imgSrc}" alt="${p.name}" loading="lazy" onerror="this.outerHTML='<div class=placeholder>ပုံမရှိပါ</div>'" />`
+                ? `<img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.outerHTML='<div class=placeholder>ပုံမရှိပါ</div>'" />`
                 : `<div class="placeholder">ပုံမရှိပါ</div>`}
             </div>
             <div class="body">
-              <div class="cat">${p.category || "General"}</div>
-              <div class="name">${p.name}</div>
+              <div class="cat">${escapeHtml(p.category || "General")}</div>
+              <div class="name">${escapeHtml(p.name)}</div>
               <div class="price">${formatNum(p.price)} <span>ကျပ်</span></div>
               <div class="action">
-                <button class="btn ${isPicked ? "picked" : ""}" ${!inStock ? "disabled" : ""} onclick="togglePick('${p.id}')">
+                <button class="btn ${isPicked ? "picked" : ""}" ${!inStock ? "disabled" : ""} onclick="togglePick('${safeId}')">
                   ${!inStock ? "လက်ကျန်ကုန်ပြီ" : (isPicked ? `ရွေးပြီးသား (${entry.qty}) ✓` : "စုံစမ်းရန် ထည့်မည်")}
                 </button>
               </div>
@@ -685,7 +588,8 @@
       picked.forEach(({ item, qty }, id) => {
         totalQty += qty;
         sum += Number(item.price || 0) * qty;
-        chips.push(`<span class="qty-chip"><span>${item.name}</span><button type="button" onclick="changeQty('${id}', -1)">−</button><strong>${qty}</strong><button type="button" onclick="changeQty('${id}', 1)">+</button></span>`);
+        const safeId = escapeHtml(id);
+        chips.push(`<span class="qty-chip"><span>${escapeHtml(item.name)}</span><button type="button" onclick="changeQty('${safeId}', -1)">−</button><strong>${qty}</strong><button type="button" onclick="changeQty('${safeId}', 1)">+</button></span>`);
       });
       document.getElementById("pickedTitle").textContent = `ရွေးထားသော ပစ္စည်း ${picked.size} မျိုး (${totalQty} ခု)`;
       document.getElementById("pickedTotal").textContent = `ခန့်မှန်း ${formatNum(sum)} ကျပ်`;
@@ -735,7 +639,12 @@
       const stockText = stockQty !== undefined && stockQty !== null && stockQty !== "" ? `လက်ကျန်: ${stockQty}` : (item.stockLabel || (item.inStock ? "လက်ကျန်ရှိ" : "ကုန်ပြီ"));
       const specsText = getSheetSpecs(item) || "Specs အချက်အလက် မထည့်ရသေးပါ။";
 
-      document.getElementById("modalImg").src = imgSrc || "";
+      const modalImg = document.getElementById("modalImg");
+      modalImg.onerror = () => { modalImg.style.opacity = "0.25"; };
+      modalImg.onload = () => { modalImg.style.opacity = "1"; };
+      modalImg.src = imgSrc || "";
+      modalImg.alt = item.name || "";
+
       document.getElementById("modalName").textContent = item.name;
       document.getElementById("modalPrice").textContent = `${formatNum(item.price)} ကျပ်`;
       document.getElementById("modalStock").textContent = stockText;
